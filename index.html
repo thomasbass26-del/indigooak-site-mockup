@@ -59,6 +59,15 @@ nav .cta{border:1px solid rgba(255,255,255,.55);margin-left:8px}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(43,45,64,.72),rgba(43,45,64,.25) 55%,transparent 80%),linear-gradient(180deg,rgba(83,87,111,0) 30%,rgba(83,87,111,.6) 70%,rgba(83,87,111,.97))}
 .hero .in{position:relative;padding:0 max(5vw,16px) 140px;max-width:1340px;width:100%;margin:auto}
 .hero p{font-size:18px;color:#eef0f6;max-width:46ch;margin-top:18px}
+.hero{isolation:isolate}.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;z-index:-1}
+.hero .cap{position:absolute;right:max(5vw,16px);bottom:150px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+@media(prefers-reduced-motion:reduce){.hero video{display:none}}
+.region img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:40px}
+.strip figure{margin:0}.strip img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.strip figure:nth-child(even){margin-top:36px}
+.strip figcaption{font-size:13px;color:var(--soft);margin-top:10px;letter-spacing:.02em}
+.figure{margin:0}.figure img{display:block;width:100%;height:auto}.figure figcaption{font-size:13px;color:var(--soft);margin-top:10px}
 .search{position:relative;z-index:2;max-width:1140px;margin:-84px auto 0;background:var(--bg);border:1px solid var(--line);box-shadow:0 18px 40px rgba(35,37,58,.14);padding:22px;display:grid;grid-template-columns:2fr 1.3fr 1fr auto;gap:14px;align-items:end;margin-inline:max(5vw,16px)}
 @media(min-width:1260px){.search{margin-inline:auto}}
 label{display:block;font-size:13px;color:var(--soft);margin-bottom:6px}
@@ -161,6 +170,7 @@ footer .logo img{width:250px}
 [hidden]{display:none!important}
 @media(max-width:900px){
 .grid,.regions,.people,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+.strip{grid-template-columns:repeat(3,minmax(0,1fr))}
 .hoods{grid-template-columns:repeat(2,minmax(0,1fr))}
 .search{grid-template-columns:1fr 1fr}
 .split,.sell .wrap{grid-template-columns:minmax(0,1fr)}
@@ -170,6 +180,7 @@ nav{margin-left:0;width:100%}
 @media(max-width:600px){
 .grid,.regions,.people,.steps,.offices,.hoods,.search,.sell form,.contact form{grid-template-columns:minmax(0,1fr)}
 .office{min-height:360px}
+.strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.strip figure:nth-child(even){margin-top:24px}
 .hero .in{padding-bottom:120px}
 .partner{grid-template-columns:minmax(0,1fr);gap:6px}
 footer .cols{grid-template-columns:minmax(0,1fr)}
@@ -213,10 +224,12 @@ footer .cols{grid-template-columns:minmax(0,1fr)}
 <!-- HOME -->
 <main data-view="home">
   <section class="hero">
+    <video autoplay muted loop playsinline poster="media/hero-poster.jpg" aria-hidden="true"><source src="media/hero.mp4" type="video/mp4"></video>
     <div class="in">
       <h1>Exceptional homes<br>across South Carolina</h1>
       <p>IndigoOak Christie's International Real Estate. Charleston today, with Columbia opening in early 2027.</p>
     </div>
+    <span class="cap">Pawleys Island and Litchfield by the Sea</span>
   </section>
   <form class="search" id="search" aria-label="Property search">
     <div><label for="q-where">Where</label>
@@ -259,6 +272,20 @@ footer .cols{grid-template-columns:minmax(0,1fr)}
       <p class="lead" style="margin-top:12px">IndigoOak brings together The Litchfield Company on the coast and Blackstream International in the Upstate.</p>
       <div class="regions" id="regions"></div>
       <p class="src" style="margin-top:28px">Charleston office details from <a href="https://indigooakrealestate.com/contact/">indigooakrealestate.com</a>. Partner office locations from <a href="https://jointheteam.blackstreaminternational.com">Blackstream International</a> and <a href="https://www.housingwire.com/articles/christies-charleston-indigooak-launch/">HousingWire, January 2026</a>.</p>
+    </div>
+  </section>
+
+  <section class="band" id="coast">
+    <div class="wrap">
+      <div class="head"><div><h2>Life along the coast</h2><p class="lead" style="margin:10px 0 0">The Grand Strand and the Hammock Coast, The Litchfield Company's home market.</p></div></div>
+      <div class="strip">
+        <figure><img src="media/litchfield-beach.jpg" alt="Sea oats and a beach walkover at Litchfield Beach" loading="lazy"><figcaption>Litchfield Beach</figcaption></figure>
+        <figure><img src="media/north-myrtle-beach.jpg" alt="The North Myrtle Beach shoreline from the air" loading="lazy"><figcaption>North Myrtle Beach</figcaption></figure>
+        <figure><img src="media/barefoot-landing.jpg" alt="The marina at Barefoot Landing on the Intracoastal Waterway" loading="lazy"><figcaption>Barefoot Landing</figcaption></figure>
+        <figure><img src="media/living-dunes.jpg" alt="The pool and clubhouse at Living Dunes from the air" loading="lazy"><figcaption>Living Dunes</figcaption></figure>
+        <figure><img src="media/long-bay.jpg" alt="The clubhouse at Long Bay" loading="lazy"><figcaption>Long Bay</figcaption></figure>
+      </div>
+      <div class="need" style="margin-top:32px"><b>Needed: Lowcountry, Midlands and Upstate photography</b>Everything above is Grand Strand. Charleston, Columbia and Greenville need licensed photography from IndigoOak Marketing or a commissioned shoot before this section can speak for the whole state.</div>
     </div>
   </section>
 
@@ -341,8 +368,9 @@ footer .cols{grid-template-columns:minmax(0,1fr)}
   </section>
   <section class="band" style="padding-top:0">
     <div class="wrap split">
-      <div><h2>Areas served</h2><p class="lead" style="margin-top:14px">Which Lowcountry neighborhoods and islands should this page feature?</p></div>
-      <div class="need"><b>Needed: confirmed service areas</b>Suggested for review: Downtown and South of Broad, Mount Pleasant, Daniel Island, Sullivan's Island, Isle of Palms, James Island, Johns Island, Kiawah and Seabrook Islands, Summerville.</div>
+      <figure class="figure"><img src="media/charleston-waterfront-park.jpg" alt="The Pineapple Fountain at Waterfront Park, Charleston" loading="lazy"><figcaption>Waterfront Park, Charleston. Licensed stock photograph; to be replaced with IndigoOak's own photography.</figcaption></figure>
+      <div><h2>Areas served</h2><p class="lead" style="margin-top:14px">Which Lowcountry neighborhoods and islands should this page feature?</p>
+      <div class="need" style="margin-top:18px"><b>Needed: confirmed service areas</b>Suggested for review: Downtown and South of Broad, Mount Pleasant, Daniel Island, Sullivan's Island, Isle of Palms, James Island, Johns Island, Kiawah and Seabrook Islands, Summerville.</div></div>
     </div>
   </section>
   <section class="band contact" id="charleston-contact" style="background:var(--panel)">
@@ -432,11 +460,11 @@ midlands:(id)=>`<svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice">
 upstate:(id)=>`<svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice">${sky(id,'#7d7f9c','#e7b6a3')}<path d="M0 120 L70 70 L140 110 L220 55 L300 105 L360 80 L400 100 V225 H0z" fill="#8e92ad"/><path d="M0 150 L90 110 L170 140 L260 100 L340 135 L400 120 V225 H0z" fill="#5d6182"/><path d="M0 185 Q120 160 230 180 T400 170 V225 H0z" fill="#3a3d55"/></svg>`,
 coast:(id)=>`<svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice">${sky(id,'#6d7190','#e7b6a3')}<circle cx="300" cy="120" r="26" fill="#f3ddd2" opacity=".8"/><rect y="128" width="400" height="50" fill="#8e98b4"/><path d="M0 140 h400" stroke="#cfd5e6" stroke-width="2" opacity=".6"/><path d="M0 178 Q120 160 240 176 T400 168 V225 H0z" fill="#e9d9c6"/><path d="M0 200 Q90 178 170 196 T400 192 V225 H0z" fill="#c9b69f"/>${palm(70,196,80,'#2f3146')}${palm(100,198,62,'#2f3146')}</svg>`};
 const R=[
-{k:'lowcountry',h:'Lowcountry',p:'Charleston south to Beaufort County.',l:['IndigoOak, Charleston','Blackstream, Charleston','Blackstream, Bluffton']},
+{k:'lowcountry',img:'media/charleston-waterfront-park.jpg',alt:'The Pineapple Fountain at Waterfront Park, Charleston',h:'Lowcountry',p:'Charleston south to Beaufort County.',l:['IndigoOak, Charleston','Blackstream, Charleston','Blackstream, Bluffton']},
 {k:'midlands',h:'Midlands',p:'Columbia and the center of the state.',l:['IndigoOak, Columbia, opening early 2027']},
 {k:'upstate',h:'Upstate',p:'Greenville, the lakes and the Blue Ridge foothills.',l:['Blackstream, Greenville','Blackstream, Landrum','Blackstream, Six Mile']},
-{k:'coast',h:'Grand Strand',p:'The northern coast and the Waccamaw Neck.',l:['The Litchfield Company, Pawleys Island']}];
-document.getElementById('regions').innerHTML=R.map(x=>`<div class="region">${scenes[x.k]('r'+x.k)}<h3>${x.h}</h3><p>${x.p}</p><ul>${x.l.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('');
+{k:'coast',img:'media/pawleys-island.jpg',alt:'Pawleys Island from the air, creek side and ocean side',h:'Grand Strand',p:'The northern coast and the Waccamaw Neck.',l:['The Litchfield Company, Pawleys Island']}];
+document.getElementById('regions').innerHTML=R.map(x=>`<div class="region">${x.img?`<img src="${x.img}" alt="${x.alt}" loading="lazy">`:scenes[x.k]('r'+x.k)}<h3>${x.h}</h3><p>${x.p}</p><ul>${x.l.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('');
 document.querySelectorAll('[data-scene]').forEach(el=>{el.innerHTML=scenes[el.dataset.scene]()});
 document.querySelectorAll('[data-slots]').forEach(g=>{g.innerHTML=Array.from({length:+g.dataset.slots},(_,i)=>`<div class="slot"><div class="ph"><div><span>Listing photo</span>Professional photography</div></div><div class="bars"><i style="width:45%"></i><i style="width:80%"></i><i style="width:35%"></i></div></div>`).join('')});
 const sf=document.getElementById('search');
