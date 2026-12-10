@@ -1,0 +1,98 @@
+# Decap CMS: the staff editor for this site. Open /admin/ on the published site.
+# Sign-in needs a GitHub OAuth app (an open decision; see the build plan). Until then,
+# editors can run `npx decap-server` locally with local_backend.
+backend:
+  name: github
+  repo: thomasbass26-del/indigooak-site-mockup
+  branch: main
+  # base_url: https://<oauth-gateway>   # set once the OAuth gateway exists
+local_backend: true
+publish_mode: editorial_workflow   # drafts, in review, ready: nothing publishes by accident
+site_url: https://thomasbass26-del.github.io/indigooak-site-mockup/
+display_url: https://thomasbass26-del.github.io/indigooak-site-mockup/
+media_folder: public/media
+public_folder: /media
+slug: { encoding: unicode, clean_accents: true, sanitize_replacement: "-" }
+
+collections:
+  - name: communities
+    label: Communities
+    label_singular: Community
+    folder: src/content/communities
+    create: true
+    nested: { depth: 2 }
+    path: "{{region}}/{{slug}}"
+    slug: "{{slug}}"
+    preview_path: "communities/{{region}}/{{slug}}/"
+    fields:
+      - { name: name, label: Name }
+      - { name: region, label: Region, widget: select, options: [lowcountry, midlands, upstate, grand-strand] }
+      - { name: office, label: Serving office, widget: select, options: [charleston, columbia], required: false, hint: "Leave blank where a partner firm serves the community" }
+      - { name: mls, label: MLS feed, widget: select, options: [ctmls, cmls, ccar, upstate] }
+      - { name: search, label: Saved search (in the MLS's own terms), required: false }
+      - { name: photo, label: Photo, widget: image, required: false }
+      - { name: photoAlt, label: Photo description, required: false }
+      - { name: photoCredit, label: Photo rights note, required: false }
+      - { name: status, label: Status, widget: select, options: [draft, published], default: draft }
+      - { name: sources, label: Source records, widget: list, required: false, hint: "Ids from the Verification register" }
+      - { name: needs, label: Still needed, widget: list, required: false }
+      - { name: body, label: Description, widget: markdown, required: false }
+  - name: offices
+    label: Offices
+    folder: src/content/offices
+    extension: json
+    create: true
+    fields:
+      - { name: name, label: Name }
+      - { name: order, label: Order, widget: number }
+      - { name: status, label: Status, widget: select, options: [open, opening] }
+      - { name: statusLabel, label: Status label }
+      - { name: region, label: Region, widget: select, options: [lowcountry, midlands, upstate, grand-strand] }
+      - { name: brand, label: Brand, widget: select, options: [indigooak, litchfield, blackstream] }
+      - { name: address, label: Address lines, widget: list, required: false }
+      - { name: phone, label: Phone, required: false }
+      - { name: email, label: Email, required: false }
+      - { name: hours, label: Hours, required: false }
+      - { name: leadership, label: Leadership, widget: list, required: false }
+      - { name: intro, label: Introduction, widget: text }
+      - { name: photo, label: Photo, widget: image, required: false }
+      - { name: photoAlt, label: Photo description, required: false }
+      - { name: sources, label: Source records, widget: list }
+      - { name: needs, label: Still needed, widget: list, required: false }
+  - name: regions
+    label: Regions
+    folder: src/content/regions
+    extension: json
+    create: false
+    fields:
+      - { name: name, label: Name }
+      - { name: order, label: Order, widget: number }
+      - { name: summary, label: Summary }
+      - { name: servedBy, label: Served by }
+      - { name: mls, label: MLS feed }
+      - { name: photo, label: Photo, widget: image, required: false }
+      - { name: photoAlt, label: Photo description, required: false }
+      - { name: photoCredit, label: Photo rights note, required: false }
+  - name: journal
+    label: Journal
+    folder: src/content/journal
+    create: true
+    fields:
+      - { name: title, label: Title }
+      - { name: date, label: Date, widget: datetime }
+      - { name: author, label: Author }
+      - { name: summary, label: Summary, widget: text }
+      - { name: status, label: Status, widget: select, options: [draft, published], default: draft }
+      - { name: body, label: Article, widget: markdown }
+  - name: sources
+    label: Verification register
+    folder: src/content/sources
+    extension: json
+    create: true
+    fields:
+      - { name: claim, label: Claim, widget: text }
+      - { name: source, label: Source }
+      - { name: url, label: URL, required: false }
+      - { name: checked, label: Date checked, hint: "YYYY-MM-DD" }
+      - { name: status, label: Status, widget: select, options: [verified, needs-confirmation, placeholder] }
+      - { name: note, label: Note, required: false, widget: text }

@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import Need from '../../components/Need.astro';
+import Sources from '../../components/Sources.astro';
+import CommunityCard from '../../components/CommunityCard.astro';
+import { u } from '../../lib/site';
+import { getCollection, getEntry } from 'astro:content';
+export async function getStaticPaths() {
+  const offices = await getCollection('offices');
+  return offices.map(o => ({ params: { slug: o.id }, props: { o } }));
+}
+const { o } = Astro.props;
+const region = await getEntry('regions', o.data.region);
+const communities = (await getCollection('communities')).filter(c => c.data.office === o.id).sort((a, b) => a.data.name.localeCompare(b.data.name));
+---
+<Base title={`${o.data.name} office`}>
+  <section class="phero">
+    {o.data.photo ? <div class="pic" style={`background:url(${u(o.data.photo)}) 68% 28%/cover`}></div> : <div class="pic" style="background:linear-gradient(160deg,#53576f,#2b2d40)"></div>}
+    <div class="in"><a class="crumb" href={u('/offices/')}>Offices</a><span class={`tag${o.data.status === 'opening' ? ' soon' : ''}`} style="display:block;width:max-content">{o.data.statusLabel}</span><h1>{o.data.name}</h1><p>{o.data.intro}</p></div>
+  </section>
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <h2>The {o.data.name} office</h2>
+        <p class="lead" style="margin-top:16px">{o.data.intro}</p>
+        {o.data.needs.length > 0 && <Need title="Needed for this page" items={o.data.needs} />}
+        <Sources ids={o.data.sources} />
+        <a class="btn" href="#contact" style="margin-top:24px">Contact the {o.data.name} office</a>
+      </div>
+      <aside class="info">
+        <h3>Office details</h3>
+        <dl>
+          <dt>Address</dt><dd>{o.data.address ? o.data.address.map(l => <span style="display:block">{l}</span>) : <span class="need" style="display:block;padding:8px 12px">Needed: address</span>}</dd>
+          <dt>Phone</dt><dd>{o.data.phone ? <a href={`tel:${o.data.phone.replace(/[^0-9]/g,'')}`}>{o.data.phone}</a> : <span class="need" style="display:block;padding:8px 12px">Needed: phone</span>}</dd>
+          <dt>Email</dt><dd>{o.data.email ? <a href={`mailto:${o.data.email}`}>{o.data.email}</a> : <span class="need" style="display:block;padding:8px 12px">Needed: email</span>}</dd>
+          <dt>Hours</dt><dd>{o.data.hours ?? <span class="need" style="display:block;padding:8px 12px">Needed: office hours</span>}</dd>
+          <dt>Leadership</dt><dd>{o.data.leadership ? o.data.leadership.map(l => <span style="display:block">{l}</span>) : <span class="need" style="display:block;padding:8px 12px">Needed: leadership</span>}</dd>
+          <dt>Region</dt><dd><a href={u(`/communities/${o.data.region}/`)}>{region?.data.name}</a></dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+  <section class="band" style="background:var(--panel)">
+    <div class="wrap">
+      <div class="head"><div><h2>{o.data.name} properties</h2><p class="lead" style="margin:10px 0 0">Current {o.data.name}-area listings will appear here once the {region?.data.name} feed is connected.</p></div><a class="btn ghost" href={u(`/buy/?region=${o.data.region}`)}>Search the {region?.data.name}</a></div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap split">
+      <div><h2>Our advisors</h2><p class="lead" style="margin-top:14px">The people behind the {o.data.name} office.</p></div>
+      <Need title="Needed: agent roster">Names, titles, headshots, short bios and contact details for each advisor, plus any license details the Advertising Standards require on agent profiles.</Need>
+    </div>
+  </section>
+  {communities.length > 0 && <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><div><h2>Communities this office serves</h2></div></div>
+      <ul class="list">{communities.map(c => <li><a href={u(`/communities/${c.data.region}/${c.id.split('/').pop()}/`)}><span>{c.data.name}</span><small>{c.data.status === 'draft' ? 'Draft' : 'Published'}</small></a></li>)}</ul>
+    </div>
+  </section>}
+  <section class="band contact" id="contact" style="background:var(--panel)">
+    <div class="wrap split">
+      <div><h2>Contact {o.data.name}</h2><p class="lead" style="margin-top:14px">Buying, selling or joining the team. Tell us a little and the right person will reply.</p></div>
+      <form data-form>
+        <div><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" required></div>
+        <div><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="full"><label for="c-msg">How can we help?</label><textarea id="c-msg" name="message" rows="4"></textarea></div>
+        <input type="hidden" name="context" value={`office:${o.id}`}>
+        <div class="full"><button class="btn" type="submit">Send</button></div>
+        <div class="done full" role="status">Thank you. On the live site this reaches the {o.data.name} office.</div>
+      </form>
+    </div>
+  </section>
+  <script>
+    document.querySelectorAll('form[data-form]').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); f.classList.add('sent'); }));
+  </script>
+</Base>

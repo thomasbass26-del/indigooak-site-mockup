@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import Need from '../../components/Need.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('journal')).filter(p => p.data.status === 'published').sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<Base title="Journal">
+  <section class="band">
+    <div class="wrap">
+      <span class="kicker">Journal</span>
+      <h1 style="font-size:clamp(36px,5vw,60px)">Notes from the offices</h1>
+      <p class="lead" style="margin-top:14px;max-width:60ch">Market notes, community guides and news from IndigoOak, written by the people in each office and published through the site's editor.</p>
+      {posts.length === 0 ? <div class="empty" style="margin-top:30px">No articles yet. The first ones are written and published by IndigoOak staff; nothing here is generated.</div> : <ul class="list">{posts.map(p => <li><a href="#"><span>{p.data.title}</span><small>{p.data.date.toLocaleDateString('en-US', { dateStyle: 'medium' })}</small></a></li>)}</ul>}
+      <Need title="Needed: journal plan" style="margin-top:30px" items={['Who writes and approves articles', 'The first three topics', 'Whether the existing "New & Noteworthy" page on the current site carries over']} />
+    </div>
+  </section>
+</Base>

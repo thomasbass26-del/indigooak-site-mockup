@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import CommunityCard from '../../components/CommunityCard.astro';
+import Need from '../../components/Need.astro';
+import { u } from '../../lib/site';
+import { getCollection } from 'astro:content';
+const regions = (await getCollection('regions')).sort((a, b) => a.data.order - b.data.order);
+const communities = (await getCollection('communities')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+---
+<Base title="Communities across South Carolina">
+  <section class="band" style="padding-bottom:0">
+    <div class="wrap">
+      <span class="kicker">Communities</span>
+      <h1 style="font-size:clamp(36px,5vw,60px)">Every community, one permanent page</h1>
+      <p class="lead" style="margin-top:14px;max-width:60ch">Each community page keeps the same address for good, names the office that serves it, and will carry its own saved search in the local MLS.</p>
+    </div>
+  </section>
+  {regions.map(r => {
+    const list = communities.filter(c => c.data.region === r.id);
+    return <section class="band" style="padding-bottom:0">
+      <div class="wrap">
+        <div class="head"><div><h2><a href={u(`/communities/${r.id}/`)} style="text-decoration:none">{r.data.name}</a></h2><p class="lead" style="margin:8px 0 0">{r.data.summary} Served by {r.data.servedBy}.</p></div><a class="btn ghost" href={u(`/communities/${r.id}/`)}>{r.data.name} hub</a></div>
+        <ul class="list">{list.map(c => <li><a href={u(`/communities/${r.id}/${c.id.split('/').pop()}/`)}><span>{c.data.name}</span><small>{c.data.status === 'draft' ? 'Draft' : 'Published'}</small></a></li>)}</ul>
+      </div>
+    </section>;
+  })}
+  <section class="band"><div class="wrap"><Need title="Needed: the community list" items={['Charleston: confirm the 20 areas carried over from the current site, and the order they should appear in', 'Grand Strand: The Litchfield Company\'s list of communities', 'Midlands and Upstate: which neighborhoods and lake communities to launch with']} /></div></section>
+</Base>

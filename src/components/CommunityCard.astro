@@ -1,0 +1,11 @@
+---
+import { u } from '../lib/site';
+interface Props { c: any; regionName?: string }
+const { c, regionName } = Astro.props;
+const href = u(`/communities/${c.data.region}/${c.id.split('/').pop()}/`);
+---
+<a class="ccard" href={href}>
+  {c.data.photo ? <div class="art"><img src={u(c.data.photo)} alt={c.data.photoAlt ?? ''} loading="lazy"></div> : <div class="art blank">Photography needed</div>}
+  <h3>{c.data.name}</h3>
+  <p>{regionName ?? ''}{c.data.status === 'draft' && <span class="draft" style="display:block;margin-top:4px">Draft, awaiting IndigoOak review</span>}</p>
+</a>

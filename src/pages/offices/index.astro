@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import Sources from '../../components/Sources.astro';
+import { u } from '../../lib/site';
+import { getCollection } from 'astro:content';
+const offices = (await getCollection('offices')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Offices">
+  <section class="band">
+    <div class="wrap">
+      <span class="kicker">Offices</span>
+      <h1 style="font-size:clamp(36px,5vw,60px)">Where to find us</h1>
+      <div class="offices">
+        {offices.map(o => (
+          <a class="office" href={u(`/offices/${o.id}/`)}>
+            {o.data.photo ? <div class="pic" style={`background:url(${u(o.data.photo)}) 70% 30%/cover`}></div> : <div class="pic" style="background:linear-gradient(160deg,#53576f,#2b2d40)"></div>}
+            <div class="txt"><span class={`tag${o.data.status === 'opening' ? ' soon' : ''}`}>{o.data.statusLabel}</span><h3 style="font-size:38px">{o.data.name}</h3><p>{o.data.address ? o.data.address.join(', ') : 'Address to come'}</p><span class="more">Office page</span></div>
+          </a>
+        ))}
+      </div>
+      <h2 style="margin-top:60px">Partner offices</h2>
+      <p class="lead" style="margin-top:10px">The Litchfield Company in Pawleys Island and Blackstream International in Greenville, Charleston, Landrum, Six Mile and Bluffton.</p>
+      <Sources ids={['housingwire-launch','blackstream-offices']} />
+    </div>
+  </section>
+</Base>

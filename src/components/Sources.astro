@@ -1,0 +1,10 @@
+---
+import { getEntries } from 'astro:content';
+import { u } from '../lib/site';
+interface Props { ids: string[]; light?: boolean }
+const { ids, light } = Astro.props;
+const entries = await getEntries(ids.map(id => ({ collection: 'sources' as const, id })));
+---
+{entries.length > 0 && <p class="src" style="margin-top:24px">
+  Sources: {entries.map((e, i) => <span>{i > 0 && ', '}{e.data.url ? <a href={e.data.url} rel="noopener">{e.data.source}</a> : e.data.source}{e.data.status !== 'verified' && ' (to be confirmed)'}</span>)}. See the <a href={u('/verification/')}>verification register</a>.
+</p>}

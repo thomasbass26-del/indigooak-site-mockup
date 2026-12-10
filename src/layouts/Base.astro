@@ -1,0 +1,64 @@
+---
+import '../styles/global.css';
+import { u, siteName, nav } from '../lib/site';
+import { getCollection } from 'astro:content';
+interface Props { title: string; description?: string; current?: string }
+const { title, description = 'IndigoOak Christie\'s International Real Estate, South Carolina.', current } = Astro.props;
+const offices = (await getCollection('offices')).sort((a, b) => a.data.order - b.data.order);
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path.startsWith(u(href));
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{title} | IndigoOak</title>
+<meta name="description" content={description}>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="icon" href={u('/favicon.svg')} type="image/svg+xml">
+</head>
+<body style={`--photo:url(${u('/media/charleston-broad-street.jpg')})`}>
+<div class="mock"><b>Pre-launch build.</b> Outlined boxes mark content still needed from IndigoOak. Nothing on this site is invented; see the <a href={u('/verification/')} style="color:#fff">verification register</a>.</div>
+<header>
+  <div class="bar">
+    <a class="logo" href={u('/')} aria-label="IndigoOak Christie's International Real Estate, home"><img src={u('/media/logo.svg')} alt="IndigoOak | Christie's International Real Estate" width="290" height="45"></a>
+    <nav aria-label="Main">
+      {nav.map(n => <a href={u(n.href)} aria-current={isCurrent(n.href) ? 'true' : undefined}>{n.label}</a>)}
+      <a class="cta" href={u('/offices/charleston/#contact')}>Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <slot />
+</main>
+<footer class="band">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href={u('/')}><img src={u('/media/logo.svg')} alt="" width="250" height="39"></a>
+        <div class="need" style="margin-top:16px;max-width:38ch"><b>Needed</b>Legal line and trademark attribution exactly as the Advertising Standards require.</div>
+      </div>
+      {offices.map(o => (
+        <div>
+          <h4>{o.data.name}</h4>
+          {o.data.address ? o.data.address.map(l => <span style="display:block">{l}</span>) : <span>{o.data.statusLabel}</span>}
+          {o.data.phone && <a href={`tel:${o.data.phone.replace(/[^0-9]/g, '')}`}>{o.data.phone}</a>}
+          {o.data.email && <a href={`mailto:${o.data.email}`}>{o.data.email}</a>}
+        </div>
+      ))}
+      <div>
+        <h4>Explore</h4>
+        {nav.map(n => <a href={u(n.href)}>{n.label}</a>)}
+        <a href={u('/verification/')}>Verification register</a>
+        <a href={u('/mockup/')}>First mockup</a>
+      </div>
+    </div>
+    <div class="legal"><span>© 2026 {siteName}</span><span class="need" style="padding:4px 10px"><b style="display:inline;margin-right:6px">Needed</b>Fair housing, licensing and equal opportunity statements per the Advertising Standards.</span></div>
+  </div>
+</footer>
+</body>
+</html>

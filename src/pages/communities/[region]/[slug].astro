@@ -1,0 +1,56 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Feed from '../../../components/Feed.astro';
+import Need from '../../../components/Need.astro';
+import Sources from '../../../components/Sources.astro';
+import { u } from '../../../lib/site';
+import { getCollection, getEntry, render } from 'astro:content';
+export async function getStaticPaths() {
+  const communities = await getCollection('communities');
+  return communities.map(c => ({ params: { region: c.data.region, slug: c.id.split('/').pop() }, props: { c } }));
+}
+const { c } = Astro.props;
+const region = await getEntry('regions', c.data.region);
+const office = c.data.office ? await getEntry('offices', c.data.office) : null;
+const { Content } = await render(c);
+const servedBy = office ? `IndigoOak, ${office.data.name}` : region?.data.servedBy;
+---
+<Base title={`${c.data.name}, ${region?.data.name}`}>
+  <section class="phero">
+    {c.data.photo ? <div class="pic" style={`background:url(${u(c.data.photo)}) center/cover`}></div> : <div class="pic" style="background:linear-gradient(160deg,#53576f,#2b2d40)"></div>}
+    <div class="in"><a class="crumb" href={u(`/communities/${c.data.region}/`)}>{region?.data.name}</a><h1>{c.data.name}</h1><p>Served by {servedBy}.</p></div>
+  </section>
+  <section class="band">
+    <div class="wrap split">
+      <div class="prose">
+        <h2>About {c.data.name}</h2>
+        <Content />
+        {c.data.status === 'draft' && <Need title="Draft page" style="margin-top:18px">This page is a placeholder with verified facts only. IndigoOak writes the description, confirms the boundaries and supplies photography before it is published.</Need>}
+        {c.data.needs.length > 0 && <Need title="Needed for this page" style="margin-top:18px" items={c.data.needs} />}
+        <Sources ids={c.data.sources} />
+      </div>
+      <div>
+        <div class="info">
+          <h3>Homes in {c.data.name}</h3>
+          <Feed id={c.data.mls} search={c.data.search} />
+          <a class="btn" href={u(`/buy/?region=${c.data.region}`)}>Search the {region?.data.name}</a>
+        </div>
+        <div class="info" style="margin-top:20px">
+          <h3>Ask about {c.data.name}</h3>
+          <form data-form style="display:grid;gap:14px">
+            <div><label for="q-name">Name</label><input id="q-name" name="name" autocomplete="name" required></div>
+            <div><label for="q-email">Email</label><input id="q-email" name="email" type="email" autocomplete="email" required></div>
+            <div><label for="q-msg">What can we help with?</label><textarea id="q-msg" name="message" rows="3"></textarea></div>
+            <input type="hidden" name="context" value={`community:${c.id}`}>
+            <button class="btn" type="submit">Send</button>
+            <div class="done" role="status">Thank you. On the live site this reaches {servedBy}.</div>
+          </form>
+        </div>
+        {c.data.photoCredit && <p class="note" style="margin-top:14px">{c.data.photoCredit}</p>}
+      </div>
+    </div>
+  </section>
+  <script>
+    document.querySelectorAll('form[data-form]').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); f.classList.add('sent'); }));
+  </script>
+</Base>

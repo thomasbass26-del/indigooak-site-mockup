@@ -1,0 +1,5 @@
+---
+interface Props { title?: string; items?: string[]; style?: string }
+const { title = 'Needed', items = [], style } = Astro.props;
+---
+<div class="need" style={style}><b>{title}</b>{items.length ? <ul style="margin:6px 0 0;padding-left:18px">{items.map(i => <li>{i}</li>)}</ul> : <slot />}</div>

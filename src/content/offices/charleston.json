@@ -1,0 +1,32 @@
+{
+  "name": "Charleston",
+  "order": 1,
+  "status": "open",
+  "statusLabel": "Open now",
+  "region": "lowcountry",
+  "brand": "indigooak",
+  "address": [
+    "716 Meeting Street",
+    "Charleston, SC 29403"
+  ],
+  "phone": "843-977-7653",
+  "email": "info@indigooakre.com",
+  "leadership": [
+    "Will Davis, Co-President and Broker-in-Charge",
+    "Michael Mumma, Co-President"
+  ],
+  "intro": "IndigoOak's Charleston office opened in 2026 as the first Christie's International Real Estate operation in the city, backed by The Litchfield Company and Blackstream International.",
+  "photo": "/media/charleston-broad-street.jpg",
+  "photoAlt": "Broad Street, Charleston",
+  "sources": [
+    "charleston-address",
+    "charleston-leadership",
+    "housingwire-launch"
+  ],
+  "needs": [
+    "Office hours",
+    "An introduction in the office's own words",
+    "Agent roster with headshots, bios and license details",
+    "Confirmation of the 18 Broad Street, 2nd Floor, Suite 8 address that appears in the current site footer"
+  ]
+}

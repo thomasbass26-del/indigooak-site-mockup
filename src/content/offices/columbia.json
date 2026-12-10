@@ -1,0 +1,19 @@
+{
+  "name": "Columbia",
+  "order": 2,
+  "status": "opening",
+  "statusLabel": "Opening early 2027",
+  "region": "midlands",
+  "brand": "indigooak",
+  "intro": "IndigoOak's office for the capital city and the Midlands, opening in early 2027.",
+  "sources": [
+    "columbia-opening"
+  ],
+  "needs": [
+    "Street address",
+    "Phone and email",
+    "Broker-in-charge and leadership",
+    "Opening date once set",
+    "Photography of Columbia and the Midlands"
+  ]
+}

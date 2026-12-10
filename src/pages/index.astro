@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import Search from '../components/Search.astro';
+import Need from '../components/Need.astro';
+import Sources from '../components/Sources.astro';
+import CommunityCard from '../components/CommunityCard.astro';
+import { u } from '../lib/site';
+import { getCollection } from 'astro:content';
+const regions = (await getCollection('regions')).sort((a, b) => a.data.order - b.data.order);
+const offices = (await getCollection('offices')).sort((a, b) => a.data.order - b.data.order);
+const communities = await getCollection('communities');
+const withPhotos = communities.filter(c => c.data.photo).slice(0, 6);
+const regionName = (id: string) => regions.find(r => r.id === id)?.data.name;
+---
+<Base title="Exceptional homes across South Carolina" current="home">
+  <section class="hero">
+    <video autoplay muted loop playsinline poster={u('/media/hero-poster.jpg')} aria-hidden="true"><source src={u('/media/hero.mp4')} type="video/mp4"></video>
+    <div class="in">
+      <h1>Exceptional homes<br>across South Carolina</h1>
+      <p>IndigoOak Christie's International Real Estate. Charleston today, with Columbia opening in early 2027.</p>
+    </div>
+    <span class="cap">Pawleys Island and Litchfield by the Sea</span>
+  </section>
+  <Search />
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head"><div><span class="kicker">Offices</span><h2>A Charleston home base today, and the Midlands next</h2></div></div>
+      <div class="offices">
+        {offices.map(o => (
+          <a class="office" href={u(`/offices/${o.id}/`)}>
+            {o.data.photo ? <div class="pic" style={`background:url(${u(o.data.photo)}) 70% 30%/cover`} aria-hidden="true"></div> : <div class="pic" style="background:linear-gradient(160deg,#53576f,#2b2d40)" aria-hidden="true"></div>}
+            <div class="txt"><span class={`tag${o.data.status === 'opening' ? ' soon' : ''}`}>{o.data.statusLabel}</span><h3 style="font-size:38px">{o.data.name}</h3><p>{o.data.intro}</p><span class="more">Visit the {o.data.name} office</span></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><div><span class="kicker">Featured properties</span><h2>Current IndigoOak listings will appear here</h2></div></div>
+      <Need title="Needed: listing feed">Your MLS or IDX provider for live listings, or a hand-picked set of current listings with professional, high-resolution photography as the brand standards require. See <a href={u('/buy/')}>Buy</a> for the feed plan.</Need>
+    </div>
+  </section>
+
+  <section class="band indigo">
+    <div class="wrap">
+      <span class="kicker">Regions</span>
+      <h2>One partnership across South Carolina</h2>
+      <p class="lead" style="margin-top:12px">IndigoOak brings together The Litchfield Company on the coast and Blackstream International in the Upstate.</p>
+      <div class="regions">
+        {regions.map(r => (
+          <div class="region">
+            {r.data.photo ? <a href={u(`/communities/${r.id}/`)}><img src={u(r.data.photo)} alt={r.data.photoAlt} loading="lazy"></a> : <div style="aspect-ratio:16/9;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:13px;color:#dfe1ea;text-align:center;padding:16px">Photography needed</div>}
+            <h3><a href={u(`/communities/${r.id}/`)} style="text-decoration:none">{r.data.name}</a></h3>
+            <p>{r.data.summary}</p>
+            <ul><li>{r.data.servedBy}</li></ul>
+          </div>
+        ))}
+      </div>
+      <Sources ids={['charleston-address','blackstream-offices','housingwire-launch']} />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head"><div><span class="kicker">Communities</span><h2>Life along the coast</h2><p class="lead" style="margin:10px 0 0">The Grand Strand and the Hammock Coast, The Litchfield Company's home market.</p></div><a class="btn ghost" href={u('/communities/')}>All communities</a></div>
+      <div class="cards">{withPhotos.map(c => <CommunityCard c={c} regionName={regionName(c.data.region)} />)}</div>
+      <Need title="Needed: Lowcountry, Midlands and Upstate photography" style="margin-top:32px">Everything above is Grand Strand. Charleston, Columbia and Greenville need licensed photography from IndigoOak Marketing or a commissioned shoot before this section can speak for the whole state.</Need>
+    </div>
+  </section>
+
+  <section class="band" style="background:var(--panel)">
+    <div class="wrap split">
+      <div>
+        <span class="kicker">Our story</span>
+        <h2>Two South Carolina firms, one Christie's affiliate</h2>
+        <p class="lead" style="margin-top:16px">IndigoOak Christie's International Real Estate was announced in January 2026 as a joint venture of The Litchfield Company of Pawleys Island and Blackstream International of Greenville. It is the first Christie's International Real Estate operation in Charleston.</p>
+        <p>The firm is led by co-presidents Will Davis, CEO and president of The Litchfield Company and the Charleston broker-in-charge, and Michael Mumma, CEO of Blackstream International.</p>
+        <Need title="Needed: approved company story">Mission statement, tagline and brand voice from the Brand Guidelines, so this section reads in IndigoOak's own words.</Need>
+      </div>
+      <div class="partners">
+        <div class="partner"><h3>The Litchfield Company</h3><p>Pawleys Island brokerage led by CEO and president Will Davis.</p></div>
+        <div class="partner"><h3>Blackstream International</h3><p>Main office at 20 Overbrook Court, Greenville, with offices in Greenville, Charleston, Landrum, Six Mile and Bluffton. Led by CEO Michael Mumma.</p></div>
+        <div class="partner"><h3>IndigoOak</h3><p>Charleston office open now. Columbia office opening in early 2027.</p></div>
+        <Sources ids={['housingwire-launch','blackstream-offices']} />
+      </div>
+    </div>
+  </section>
+
+  <section class="band sell">
+    <div class="wrap">
+      <div>
+        <h2>Thinking of selling?</h2>
+        <p class="lead" style="color:#e4e6ee;margin-top:14px">Tell us about your property and an IndigoOak advisor will be in touch.</p>
+        <a class="btn light" href={u('/sell/')}>How we sell a home</a>
+      </div>
+      <form data-form>
+        <div><label for="s-name">Name</label><input id="s-name" name="name" autocomplete="name" required></div>
+        <div><label for="s-email">Email</label><input id="s-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="full"><label for="s-addr">Property address</label><input id="s-addr" name="address" autocomplete="street-address"></div>
+        <input type="hidden" name="context" value="home-sell">
+        <div class="full"><button class="btn" type="submit" style="width:100%">Start the conversation</button></div>
+        <div class="done full" role="status">Thank you. On the live site this reaches the IndigoOak team; the routing rules are an open decision.</div>
+      </form>
+    </div>
+  </section>
+  <script>
+    document.querySelectorAll('form[data-form]').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); f.classList.add('sent'); }));
+  </script>
+</Base>

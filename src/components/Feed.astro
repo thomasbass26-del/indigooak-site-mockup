@@ -1,0 +1,12 @@
+---
+import mls from '../data/mls.json';
+interface Props { id: string; search?: string }
+const { id, search } = Astro.props;
+const feed = mls.feeds.find(f => f.id === id);
+---
+{feed && <div class="feed">
+  <b>Listing feed: {feed.name}</b>
+  <span class="st">{feed.status === 'not-connected' ? 'Not connected yet. Listings appear here once the IDX agreement and vendor feed are in place.' : 'MLS to be confirmed.'}</span>
+  {search && <span>Saved search for this page: {search}</span>}
+  <span class="note">{feed.attribution}</span>
+</div>}

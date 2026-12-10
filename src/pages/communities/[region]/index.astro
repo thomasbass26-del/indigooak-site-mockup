@@ -1,0 +1,29 @@
+---
+import Base from '../../../layouts/Base.astro';
+import CommunityCard from '../../../components/CommunityCard.astro';
+import Feed from '../../../components/Feed.astro';
+import Search from '../../../components/Search.astro';
+import { u } from '../../../lib/site';
+import { getCollection } from 'astro:content';
+export async function getStaticPaths() {
+  const regions = await getCollection('regions');
+  return regions.map(r => ({ params: { region: r.id }, props: { r } }));
+}
+const { r } = Astro.props;
+const communities = (await getCollection('communities')).filter(c => c.data.region === r.id).sort((a, b) => a.data.name.localeCompare(b.data.name));
+---
+<Base title={`${r.data.name} communities`}>
+  <section class="phero">
+    {r.data.photo ? <div class="pic" style={`background:url(${u(r.data.photo)}) center/cover`}></div> : <div class="pic" style="background:linear-gradient(160deg,#53576f,#2b2d40)"></div>}
+    <div class="in"><a class="crumb" href={u('/communities/')}>All communities</a><h1>{r.data.name}</h1><p>{r.data.summary}</p></div>
+  </section>
+  <Search region={r.id} />
+  <section class="band">
+    <div class="wrap">
+      <div class="head"><div><h2>Communities in the {r.data.name}</h2><p class="lead" style="margin:8px 0 0">Served by {r.data.servedBy}.</p></div></div>
+      <div class="cards">{communities.map(c => <CommunityCard c={c} />)}</div>
+      <Feed id={r.data.mls} />
+      {r.data.photoCredit && <p class="note" style="margin-top:20px">{r.data.photoCredit}</p>}
+    </div>
+  </section>
+</Base>

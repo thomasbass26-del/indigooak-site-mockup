@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Need from '../components/Need.astro';
+import { u } from '../lib/site';
+---
+<Base title="Sell your home with IndigoOak">
+  <section class="phero" style="min-height:360px">
+    <div class="pic" style={`background:url(${u('/media/charleston-broad-street.jpg')}) 68% 28%/cover`}></div>
+    <div class="in"><h1>Sell</h1><p>A Christie's International Real Estate listing, marketed by people who live where you do.</p></div>
+  </section>
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <h2>How a listing comes to market</h2>
+        <p class="lead" style="margin-top:16px">The steps below are the shape of the page. The words need to come from IndigoOak.</p>
+        <div class="steps">
+          <div class="step"><b>1. Conversation</b><p>An advisor from the office nearest you visits the property and talks through timing, price and preparation.</p></div>
+          <div class="step"><b>2. Preparation</b><p>Professional photography and, where it suits the home, video and floor plans, to the Christie's standard.</p></div>
+          <div class="step"><b>3. Market</b><p>Listed in the local MLS and presented through the Christie's International Real Estate network.</p></div>
+        </div>
+        <Need title="Needed: seller page copy" style="margin-top:30px" items={['IndigoOak\'s own description of its listing process and marketing', 'Any Christie\'s network benefits the Advertising Standards allow the site to claim', 'Recent sales or testimonials that may be published, with permissions']} />
+      </div>
+      <div class="info">
+        <h3>Request a conversation</h3>
+        <form data-form class="contact" style="display:grid;gap:14px">
+          <div><label for="p-name">Name</label><input id="p-name" name="name" autocomplete="name" required></div>
+          <div><label for="p-email">Email</label><input id="p-email" name="email" type="email" autocomplete="email" required></div>
+          <div><label for="p-phone">Phone</label><input id="p-phone" name="phone" type="tel" autocomplete="tel"></div>
+          <div><label for="p-addr">Property address</label><input id="p-addr" name="address" autocomplete="street-address"></div>
+          <div><label for="p-when">When are you thinking of selling?</label><select id="p-when" name="timing"><option>Within 3 months</option><option>3 to 12 months</option><option>Just exploring</option></select></div>
+          <input type="hidden" name="context" value="sell">
+          <button class="btn" type="submit">Send</button>
+          <div class="done" role="status">Thank you. On the live site this reaches the office for your area; routing is an open decision.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+  <script>
+    document.querySelectorAll('form[data-form]').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); f.classList.add('sent'); }));
+  </script>
+</Base>

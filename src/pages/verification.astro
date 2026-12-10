@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const rows = (await getCollection('sources')).sort((a, b) => a.data.status.localeCompare(b.data.status) || a.id.localeCompare(b.id));
+const label = { verified: 'Verified', 'needs-confirmation': 'Needs confirmation', placeholder: 'Placeholder' };
+const cls = { verified: 'ok', 'needs-confirmation': 'nc', placeholder: 'ph' };
+---
+<Base title="Content verification register">
+  <section class="band">
+    <div class="wrap">
+      <span class="kicker">Verification register</span>
+      <h1 style="font-size:clamp(36px,5vw,60px)">Every fact on this site, and where it came from</h1>
+      <p class="lead" style="margin-top:14px;max-width:62ch">Each claim below is tied to a source and a date it was last checked. Anything marked "needs confirmation" is shown on the site only with a visible note, or not at all.</p>
+      <table class="register">
+        <thead><tr><th>Claim</th><th>Source</th><th>Checked</th><th>Status</th></tr></thead>
+        <tbody>
+          {rows.map(r => <tr>
+            <td>{r.data.claim}{r.data.note && <div class="note" style="margin-top:4px">{r.data.note}</div>}</td>
+            <td>{r.data.url ? <a href={r.data.url} rel="noopener">{r.data.source}</a> : r.data.source}</td>
+            <td style="white-space:nowrap">{r.data.checked}</td>
+            <td class={cls[r.data.status]}>{label[r.data.status]}</td>
+          </tr>)}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Base>
