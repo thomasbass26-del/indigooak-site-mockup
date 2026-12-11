@@ -12,6 +12,7 @@ const regions = defineCollection({
     photoCredit: z.string().optional(),
     mls: z.string(),
     servedBy: z.string(),
+    alsoNote: z.string().optional(),
   }),
 });
 

@@ -88,6 +88,7 @@ collections:
       - { name: order, label: Order, widget: number }
       - { name: summary, label: Summary }
       - { name: servedBy, label: Served by }
+      - { name: alsoNote, label: Note under the served-by line, required: false }
       - { name: mls, label: MLS feed }
       - { name: photo, label: Photo, widget: image, required: false }
       - { name: photoAlt, label: Photo description, required: false }

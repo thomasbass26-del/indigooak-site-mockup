@@ -20,7 +20,7 @@ const communities = (await getCollection('communities')).filter(c => c.data.regi
   <Search region={r.id} />
   <section class="band">
     <div class="wrap">
-      <div class="head"><div><h2>Communities in the {r.data.name}</h2><p class="lead" style="margin:8px 0 0">Served by {r.data.servedBy}.</p></div></div>
+      <div class="head"><div><h2>Communities in the {r.data.name}</h2><p class="lead" style="margin:8px 0 0">Served by {r.data.servedBy}.</p>{r.data.alsoNote && <p class="note" style="margin:8px 0 0">{r.data.alsoNote} <a href={u('/offices/')}>Offices</a></p>}</div></div>
       <div class="cards">{communities.map(c => <CommunityCard c={c} />)}</div>
       <Feed id={r.data.mls} />
       {r.data.photoCredit && <p class="note" style="margin-top:20px">{r.data.photoCredit}</p>}
