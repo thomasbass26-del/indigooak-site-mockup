@@ -1,8 +1,8 @@
 {
-  "claim": "South Carolina law requires every real estate advertisement, websites included, to identify the full name of the brokerage firm, and where a firm uses a trade or franchise name, to clearly reveal the identity of the franchisee or holder of that name (S.C. Code \u00a740-57-135(E)(2) and (E)(3); (E)(2) effective 15 May 2025).",
+  "claim": "South Carolina law requires every real estate advertisement, websites included, to identify the full name of the brokerage firm, and where a firm uses a trade or franchise name, to clearly reveal the identity of the franchisee or holder of that name (S.C. Code §40-57-135(E)(2) and (E)(3); (E)(2) effective 15 May 2025).",
   "source": "S.C. Code of Laws, Title 40, Chapter 57; S.C. Real Estate Commission advertising memos",
   "url": "https://www.scstatehouse.gov/code/t40c057.php",
   "checked": "2026-12-11",
   "status": "verified",
-  "note": "The Commission's memos (Reminder of Advertising Restrictions; H.4754 memo) prescribe no exact wording beyond the full firm name and a clear acknowledgment. The firm's legal entity name is still needed from IndigoOak."
+  "note": "The Commission's memos (Reminder of Advertising Restrictions; H.4754 memo) prescribe no exact wording beyond the full firm name and a clear acknowledgment. The footer names the franchisee as Indigo Oak LLC (see legal-entity-name)."
 }
