@@ -43,7 +43,7 @@ const isCurrent = (href: string) => path.startsWith(u(href));
     <div class="cols">
       <div>
         <a class="logo" href={u('/')} aria-label="IndigoOak Christie's International Real Estate, home"><img src={u('/media/logo.svg')} alt="" width="250" height="39"></a>
-        <div class="need" style="margin-top:16px;max-width:38ch"><b>Needed</b>Legal line and trademark attribution exactly as the Advertising Standards require.</div>
+        <p class="fine" style="margin-top:18px;max-width:40ch">IndigoOak Christie's International Real Estate is independently owned and operated. Will Davis, Broker-in-Charge.<br><span class="need" style="display:inline-block;margin-top:6px;padding:3px 8px"><b style="display:inline;margin-right:6px">Needed</b>Legal entity name of the franchisee, which South Carolina law requires beside a franchise name.</span></p>
       </div>
       {offices.map(o => (
         <div>
@@ -64,7 +64,10 @@ const isCurrent = (href: string) => path.startsWith(u(href));
         <a href={u('/mockup/')}>First mockup</a>
       </div>
     </div>
-    <div class="legal"><span>© 2026 {siteName}</span><span class="need" style="padding:4px 10px"><b style="display:inline;margin-right:6px">Needed</b>Fair housing, licensing and equal opportunity statements per the Advertising Standards.</span></div>
+    <div class="legal">
+      <span>© 2026 {siteName}</span>
+      <span class="fine">Christie's International Real Estate is a trademark owned by Christie, Manson & Woods, Limited and used with permission. IndigoOak supports the principles of the Fair Housing Act and the Equal Opportunity Act. <a href={u('/verification/')}>Draft wording</a>, to be replaced by the lines the Brand Guidelines and Advertising Standards require.</span>
+    </div>
   </div>
 </footer>
 </body>

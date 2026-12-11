@@ -1,20 +1,39 @@
 ---
 import { u } from '../lib/site';
-import mls from '../data/mls.json';
 import { getCollection } from 'astro:content';
-interface Props { region?: string; compact?: boolean }
-const { region = 'all' } = Astro.props;
+interface Props { region?: string; full?: boolean }
+const { region = 'all', full = false } = Astro.props;
 const regions = (await getCollection('regions')).sort((a, b) => a.data.order - b.data.order);
 ---
-<form class="search" action={u('/buy/')} method="get" aria-label="Property search">
+<form class={`search${full ? ' full' : ''}`} action={u('/buy/')} method="get" aria-label="Property search" data-search>
   <div><label for="q-where">Where</label>
     <select id="q-where" name="region">
       <option value="all" selected={region === 'all'}>All of South Carolina</option>
       {regions.map(r => <option value={r.id} selected={region === r.id}>{r.data.name}</option>)}
     </select></div>
   <div><label for="q-price">Price</label>
-    <select id="q-price" name="min"><option value="">Any price</option><option value="1000000">$1M and up</option><option value="2500000">$2.5M and up</option><option value="5000000">$5M and up</option></select></div>
+    <select id="q-price" name="min"><option value="">Any price</option><option value="500000">$500K and up</option><option value="1000000">$1M and up</option><option value="2500000">$2.5M and up</option><option value="5000000">$5M and up</option></select></div>
   <div><label for="q-beds">Bedrooms</label>
-    <select id="q-beds" name="beds"><option value="">Any</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select></div>
+    <select id="q-beds" name="beds"><option value="">Any</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select></div>
+  {full && <details class="morefilters">
+    <summary>More filters</summary>
+    <div class="morewrap">
+      <div><label for="q-max">Up to</label>
+        <select id="q-max" name="max"><option value="">No limit</option><option value="1000000">$1M</option><option value="2500000">$2.5M</option><option value="5000000">$5M</option><option value="10000000">$10M</option></select></div>
+      <div><label for="q-baths">Bathrooms</label>
+        <select id="q-baths" name="baths"><option value="">Any</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></div>
+      <div><label for="q-type">Property type</label>
+        <select id="q-type" name="type"><option value="">Any</option><option value="house">House</option><option value="condo">Condo or townhome</option><option value="land">Land</option></select></div>
+      <div><label for="q-sort">Sort</label>
+        <select id="q-sort" name="sort"><option value="">Newest first</option><option value="price-desc">Price, high to low</option><option value="price-asc">Price, low to high</option></select></div>
+    </div>
+  </details>}
   <button class="btn" type="submit">Search homes</button>
 </form>
+<script>
+  // Reflect the address bar in the controls, so a shared link shows the filters it carries.
+  const q = new URLSearchParams(location.search);
+  document.querySelectorAll('form[data-search] select').forEach(s => { const v = q.get((s as HTMLSelectElement).name); if (v !== null) (s as HTMLSelectElement).value = v; });
+  const d = document.querySelector('form[data-search] details');
+  if (d && ['max', 'baths', 'type', 'sort'].some(k => q.get(k))) (d as HTMLDetailsElement).open = true;
+</script>

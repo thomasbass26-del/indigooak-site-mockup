@@ -22,6 +22,13 @@ await journey('Buyer: find a community without knowing the office', 'Communities
   await pg.click('a.ccard[href$="/pawleys-island/"]'); await pg.waitForURL(/pawleys-island\/$/); const h = await pg.textContent('h1'); if (h.trim() !== 'Pawleys Island') throw new Error('wrong page ' + h);
   await pg.fill('input[name=name]', 'Test'); await pg.fill('input[name=email]', 'test@example.com'); await pg.click('form.lead button'); await pg.waitForSelector('form.lead.sent .done', { state: 'visible' });
 });
+await journey('Buyer: refine with more filters and share the link', 'Buy → More filters → condos up to $2.5M, 3+ baths → Search → URL carries every filter → the same link reopens with the controls set', async () => {
+  await pg.goto(U('/buy/')); await pg.click('.morefilters summary'); await pg.selectOption('#q-type', 'condo'); await pg.selectOption('#q-max', '2500000'); await pg.selectOption('#q-baths', '3'); await pg.click('.search button');
+  await pg.waitForURL(/type=condo/); const url = pg.url(); if (!/max=2500000/.test(url) || !/baths=3/.test(url)) throw new Error('filters missing from URL ' + url);
+  const t = await pg.textContent('#results-sub'); if (!/Condos and townhomes/.test(t) || !/up to \$2,500,000/.test(t) || !/3\+ bathrooms/.test(t)) throw new Error('summary wrong: ' + t);
+  await pg.goto(url); if ((await pg.inputValue('#q-type')) !== 'condo' || (await pg.inputValue('#q-baths')) !== '3') throw new Error('controls not restored'); if (!(await pg.isVisible('#clear'))) throw new Error('clear link hidden');
+  await pg.click('#clear'); await pg.waitForURL(/\/buy\/\?$/);
+});
 await journey('Buyer: open a listing and return to the same search', 'Buy with filters → listing template → Back restores the filters → listing shows under Recently viewed', async () => {
   await pg.goto(U('/buy/?region=lowcountry&min=1000000')); await pg.click('#results a[href$="/buy/listing/"]'); await pg.waitForURL(/\/buy\/listing\/$/);
   const back = await pg.getAttribute('#back', 'href'); if (!/region=lowcountry&min=1000000/.test(back)) throw new Error('back link lost filters: ' + back);

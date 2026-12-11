@@ -12,6 +12,11 @@
       "status": "pass"
     },
     {
+      "name": "Buyer: refine with more filters and share the link",
+      "steps": "Buy → More filters → condos up to $2.5M, 3+ baths → Search → URL carries every filter → the same link reopens with the controls set",
+      "status": "pass"
+    },
+    {
       "name": "Buyer: open a listing and return to the same search",
       "steps": "Buy with filters → listing template → Back restores the filters → listing shows under Recently viewed",
       "status": "pass"

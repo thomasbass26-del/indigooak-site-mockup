@@ -14,12 +14,12 @@ const regions = (await getCollection('regions')).sort((a, b) => a.data.order - b
     <div class="pic" style={`background:url(${u('/media/north-myrtle-beach.jpg')}) center 60%/cover`}></div>
     <div class="in"><h1>Buy</h1><p>Search every connected MLS feed from one place. Filters live in the address bar, so any search can be shared or saved.</p></div>
   </section>
-  <Search />
+  <Search full />
   <section class="band">
     <div class="wrap">
       <div class="head"><div><h2 id="results-title">Search results</h2><p class="lead" id="results-sub" style="margin:10px 0 0">Reading your filters…</p></div></div>
       <div class="chips" style="margin-bottom:20px" aria-label="Quick filters">
-        <a class="chip" href="?min=1000000">$1M and up</a><a class="chip" href="?min=2500000">$2.5M and up</a><a class="chip" href="?region=lowcountry&beds=4">Lowcountry, 4+ beds</a><a class="chip" href="?region=midlands">Midlands</a>
+        <a class="chip" href="?min=1000000">$1M and up</a><a class="chip" href="?min=2500000">$2.5M and up</a><a class="chip" href="?region=lowcountry&beds=4">Lowcountry, 4+ beds</a><a class="chip" href="?region=midlands">Midlands</a><a class="chip" href="?type=condo">Condos</a><a class="chip" href="?type=land">Land</a><a class="chip clear" href="?" id="clear" hidden>Clear filters</a>
       </div>
       <div id="results" class="grid"><div class="empty">Listings appear here once a feed is connected. <a href={u('/buy/listing/')}>See the listing page template</a>.</div></div>
       <div id="mine" class="mine" hidden>
@@ -48,9 +48,18 @@ const regions = (await getCollection('regions')).sort((a, b) => a.data.order - b
     const q = new URLSearchParams(location.search);
     const names: Record<string, string> = { all: 'all of South Carolina', lowcountry: 'the Lowcountry', midlands: 'the Midlands', upstate: 'the Upstate', 'grand-strand': 'the Grand Strand' };
     const parts = [names[q.get('region') || 'all'] || 'all of South Carolina'];
+    const types: Record<string, string> = { house: 'houses', condo: 'condos and townhomes', land: 'land' };
+    const sorts: Record<string, string> = { 'price-desc': 'price, high to low', 'price-asc': 'price, low to high' };
+    const what = types[q.get('type') || ''] || 'homes';
     if (q.get('min')) parts.push('from $' + Number(q.get('min')).toLocaleString());
+    if (q.get('max')) parts.push('up to $' + Number(q.get('max')).toLocaleString());
     if (q.get('beds')) parts.push(q.get('beds') + '+ bedrooms');
-    document.getElementById('results-sub')!.textContent = 'Homes in ' + parts.join(', ') + '. This search will run against the feeds below once they are connected.';
+    if (q.get('baths')) parts.push(q.get('baths') + '+ bathrooms');
+    const sort = sorts[q.get('sort') || ''];
+    const cap = what[0].toUpperCase() + what.slice(1);
+    document.getElementById('results-sub')!.textContent = cap + ' in ' + parts.join(', ') + (sort ? ', sorted by ' + sort : '') + '. This search will run against the feeds below once they are connected.';
+    const active = ['region', 'min', 'max', 'beds', 'baths', 'type', 'sort'].some(k => q.get(k) && q.get(k) !== 'all');
+    const clear = document.getElementById('clear'); if (clear && active) clear.hidden = false;
     const hs = document.querySelector('input[name=search]') as HTMLInputElement | null; if (hs) hs.value = location.search || '?region=all';
     sessionStorage.setItem('io:lastSearch', location.search);
     const read = (k: string) => { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch { return []; } };
