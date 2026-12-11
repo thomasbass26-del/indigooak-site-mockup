@@ -1,8 +1,7 @@
 {
   "feeds": [
-    { "id": "ctmls", "name": "Charleston Trident MLS", "region": "lowcountry", "status": "not-connected", "attribution": "Listing data to be provided by Charleston Trident MLS under its IDX agreement." },
-    { "id": "cmls", "name": "Consolidated MLS (Columbia)", "region": "midlands", "status": "not-connected", "attribution": "Listing data to be provided by Consolidated MLS under its IDX agreement." },
-    { "id": "ccar", "name": "Grand Strand MLS (to be confirmed)", "region": "grand-strand", "status": "unconfirmed", "attribution": "MLS name, membership and IDX terms to be confirmed with The Litchfield Company." },
-    { "id": "upstate", "name": "Upstate MLS (to be confirmed)", "region": "upstate", "status": "unconfirmed", "attribution": "MLS name, membership and IDX terms to be confirmed with Blackstream International." }
+    { "id": "ctmls", "name": "Charleston Trident MLS", "region": "lowcountry", "status": "not-connected", "when": "Charleston office, now", "attribution": "Listing data to be provided by Charleston Trident MLS under its IDX agreement." },
+    { "id": "cmls", "name": "Consolidated MLS (Columbia)", "region": "midlands", "status": "planned", "when": "When the Columbia office opens, early 2027", "attribution": "Listing data to be provided by Consolidated MLS under its IDX agreement." },
+    { "id": "partner", "name": "Partner market", "region": "", "status": "partner", "when": "", "attribution": "No IndigoOak feed is planned for this area. Listings are handled by the partner firm that serves it." }
   ]
 }

@@ -19,14 +19,14 @@ const regions = (await getCollection('regions')).sort((a, b) => a.data.order - b
       <div class="head"><div><h2 id="results-title">Search results</h2><p class="lead" id="results-sub" style="margin:10px 0 0">Reading your filters…</p></div></div>
       <div id="results" class="grid"><div class="empty">Listings appear here once a feed is connected.</div></div>
       <h3 style="margin-top:48px">Feeds behind this search</h3>
-      <p class="lead">Each region is served by its own MLS, and results are labelled by feed with that MLS's required attribution.</p>
+      <p class="lead">Charleston now, Columbia when that office opens. Results are labelled by feed with each MLS's required attribution. Grand Strand and Upstate pages point to the partner firm that serves them instead of a feed.</p>
       <div class="grid" style="margin-top:20px">
-        {mls.feeds.map(f => <div class="feed" style="margin:0"><b>{f.name}</b><span class="st">{f.status === 'not-connected' ? 'Not connected yet' : 'MLS to be confirmed'}</span><span class="note">{regions.find(r => r.id === f.region)?.data.name}</span><span class="note">{f.attribution}</span></div>)}
+        {mls.feeds.filter(f => f.status !== 'partner').map(f => <div class="feed" style="margin:0"><b>{f.name}</b><span class="st">{f.status === 'not-connected' ? 'Not connected yet' : 'Planned'}</span><span class="note">{f.when}</span><span class="note">{f.attribution}</span></div>)}
       </div>
       <Need title="Needed before any listing can appear" style="margin-top:32px" items={[
-        'Which MLSs IndigoOak, The Litchfield Company and Blackstream are members of today',
-        'An IDX vendor able to combine those feeds on one site (Home Junction, the current vendor, should be asked first)',
-        'Each MLS\'s IDX agreement, data fee and display rules',
+        'IndigoOak\'s Charleston Trident MLS membership details and its IDX agreement',
+        'An IDX vendor that can run both feeds on one site, with the Consolidated MLS feed added when Columbia opens',
+        'Each MLS\'s data fee and display rules',
       ]} />
       <Sources ids={['mls-feeds']} />
     </div>

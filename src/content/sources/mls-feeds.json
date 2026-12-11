@@ -1,7 +1,7 @@
 {
-  "claim": "Charleston Trident MLS serves the Lowcountry and Consolidated MLS serves Columbia. Grand Strand and Upstate MLS names are unconfirmed.",
-  "source": "MLS public sites",
-  "checked": "2026-12-10",
+  "claim": "IndigoOak search runs on Charleston Trident MLS now and Consolidated MLS (Columbia) once the Columbia office opens. No feeds for partner markets.",
+  "source": "Seth Bass, 11 December 2026; MLS public sites",
+  "checked": "2026-12-11",
   "status": "needs-confirmation",
-  "note": "Memberships, IDX agreements and a vendor able to combine feeds are open decisions."
+  "note": "Memberships, IDX agreements and a vendor that can run both feeds on one site are open."
 }
