@@ -10,7 +10,7 @@ const groups = [
   { id: 'advisors', title: 'Real estate advisors', lead: 'The agents who list and sell with IndigoOak in Charleston.' },
   { id: 'leadership', title: 'Leadership', lead: 'The co-presidents who formed IndigoOak and the brand ambassador who represents it.' },
   { id: 'administrative', title: 'Agent operations', lead: 'The team that supports advisors and their clients through every transaction.' },
-  { id: 'marketing', title: 'Marketing and systems', lead: 'Brand, marketing and the systems advisors work in.' },
+  { id: 'marketing', title: 'Marketing, systems and support', lead: 'Brand, marketing, transaction support and the systems advisors work in.' },
 ];
 const advisors = all.filter(p => p.data.group === 'advisors' || /Broker-in-Charge/.test(p.data.title));
 ---
@@ -27,7 +27,7 @@ const advisors = all.filter(p => p.data.group === 'advisors' || /Broker-in-Charg
         <div class="people">{rows.map(p => <Person p={p} />)}</div>
       </section>; })}
       <Need title="Needed for every person" style="margin-top:48px" items={['Headshots as original files (the current site shows some; the originals are needed for print-quality display)', 'A short bio in each person\'s own words', 'Direct phone and email where each person wants them shown', 'License numbers and any designations the Advertising Standards require beside an agent\'s name']} />
-      <Sources ids={['charleston-agents', 'charleston-management']} />
+      <Sources ids={['charleston-agents', 'charleston-management', 'charleston-staff-confirmed']} />
       <p style="margin-top:24px">Interested in joining the team? <a href={u('/offices/charleston/#contact')}>Contact the Charleston office</a>.</p>
     </div>
   </section>

@@ -49,6 +49,7 @@ const communities = defineCollection({
     photoAlt: z.string().optional(),
     photoCredit: z.string().optional(),
     status: z.enum(['published', 'draft']).default('draft'),
+    neighborhoods: z.array(z.string()).default([]),
     sources: z.array(z.string()).default([]),
     needs: z.array(z.string()).default([]),
   }),

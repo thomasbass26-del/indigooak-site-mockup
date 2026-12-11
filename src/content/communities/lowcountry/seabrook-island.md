@@ -6,10 +6,14 @@ mls: "ctmls"
 status: "draft"
 sources:
   - "charleston-communities"
+  - "charleston-relocation-copy"
 needs:
-  - "Community description in IndigoOak's words"
+  - "Confirm the description below, taken from the current site's relocation page, or replace it"
   - "Boundaries or a map reference"
   - "Licensed photography"
   - "Saved search in Charleston Trident MLS terms"
 ---
 
+Kiawah and Seabrook Islands offer a private, resort oriented lifestyle defined by natural beauty and world class amenities. Known for golf, beaches, and conservation focused development, these communities appeal to those seeking discretion, privacy, and a strong connection to the outdoors.
+
+<p class="note">In IndigoOak's words, from the current site's relocation page, where this appears under "Kiawah Island & Seabrook Island".</p>

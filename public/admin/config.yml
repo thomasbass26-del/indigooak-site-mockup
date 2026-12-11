@@ -34,6 +34,7 @@ collections:
       - { name: photoAlt, label: Photo description, required: false }
       - { name: photoCredit, label: Photo rights note, required: false }
       - { name: status, label: Status, widget: select, options: [draft, published], default: draft }
+      - { name: neighborhoods, label: Neighborhoods within this area, widget: list, required: false }
       - { name: sources, label: Source records, widget: list, required: false, hint: "Ids from the Verification register" }
       - { name: needs, label: Still needed, widget: list, required: false }
       - { name: body, label: Description, widget: markdown, required: false }
