@@ -33,6 +33,7 @@ collections:
       - { name: photo, label: Photo, widget: image, required: false }
       - { name: photoAlt, label: Photo description, required: false }
       - { name: photoCredit, label: Photo rights note, required: false }
+      - { name: photoPos, label: Photo focal point (CSS position, e.g. "30% 60%"), required: false }
       - { name: status, label: Status, widget: select, options: [draft, published], default: draft }
       - { name: area, label: Area group on the hub, required: false }
       - { name: neighborhoodsNote, label: Note above the neighborhood chips, required: false }
