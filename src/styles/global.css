@@ -216,3 +216,17 @@ footer .cols{grid-template-columns:minmax(0,1fr)}
 .indigo .kicker{color:var(--blush)}
 @media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}.register{font-size:13px}}
+
+/* alternating hero */
+.hero .slides{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.hero .slide{position:absolute;inset:0;background-size:cover;background-position:center 40%;opacity:0;transition:opacity 1.6s ease;transform:scale(1.06)}
+.hero .slide.on{opacity:1;animation:kb 9s linear forwards}
+@keyframes kb{from{transform:scale(1.06)}to{transform:scale(1)}}
+.hero .caps{position:absolute;right:max(5vw,16px);bottom:150px;display:grid;justify-items:end;gap:4px;text-align:right}
+.hero .caps b{display:block;font:400 22px var(--serif);color:#fff;letter-spacing:.01em}
+.hero .caps span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.hero .dots{position:absolute;left:max(5vw,16px);bottom:118px;display:flex;gap:8px}
+.hero .dots button{width:30px;height:3px;border:0;padding:0;background:rgba(255,255,255,.35);cursor:pointer}
+.hero .dots button[aria-current=true]{background:var(--blush)}
+@media(prefers-reduced-motion:reduce){.hero .slide{transition:none;animation:none!important;transform:none}}
+@media(max-width:600px){.hero .caps{bottom:140px}.hero .caps b{font-size:18px}.hero .dots{bottom:124px}}

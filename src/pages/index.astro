@@ -11,15 +11,24 @@ const offices = (await getCollection('offices')).sort((a, b) => a.data.order - b
 const communities = await getCollection('communities');
 const withPhotos = communities.filter(c => c.data.photo).slice(0, 6);
 const regionName = (id: string) => regions.find(r => r.id === id)?.data.name;
+const slides = [
+  { img: '/media/charleston-broad-street.jpg', pos: 'center 38%', place: 'Charleston', note: 'Lowcountry · Broad Street' },
+  { img: '/media/columbia-state-house.jpg', pos: 'center 30%', place: 'Columbia', note: 'Midlands · The State House · office opening early 2027' },
+  { img: '/media/charleston-waterfront-park.jpg', pos: 'center 55%', place: 'Charleston', note: 'Lowcountry · Waterfront Park' },
+  { img: '/media/columbia-robert-mills-house.jpg', pos: 'center 45%', place: 'Columbia', note: 'Midlands · The Robert Mills House' },
+];
 ---
 <Base title="Exceptional homes across South Carolina" current="home">
-  <section class="hero">
-    <video autoplay muted loop playsinline poster={u('/media/hero-poster.jpg')} aria-hidden="true"><source src={u('/media/hero.mp4')} type="video/mp4"></video>
+  <section class="hero" id="hero">
+    <div class="slides" aria-hidden="true">
+      {slides.map((sl, i) => <div class={`slide${i === 0 ? ' on' : ''}`} style={`background-image:url(${u(sl.img)});background-position:${sl.pos}`}></div>)}
+    </div>
     <div class="in">
       <h1>Exceptional homes<br>across South Carolina</h1>
       <p>IndigoOak Christie's International Real Estate. Charleston today, with Columbia opening in early 2027.</p>
     </div>
-    <span class="cap">Pawleys Island and Litchfield by the Sea</span>
+    <div class="caps" id="hero-cap" aria-live="polite"><b>{slides[0].place}</b><span>{slides[0].note}</span></div>
+    <div class="dots" role="tablist" aria-label="Hero photographs">{slides.map((sl, i) => <button type="button" data-go={i} aria-current={i === 0 ? 'true' : undefined} aria-label={sl.place}></button>)}</div>
   </section>
   <Search />
 
@@ -67,7 +76,7 @@ const regionName = (id: string) => regions.find(r => r.id === id)?.data.name;
     <div class="wrap">
       <div class="head"><div><span class="kicker">Communities</span><h2>Life along the coast</h2><p class="lead" style="margin:10px 0 0">The Grand Strand and the Hammock Coast, The Litchfield Company's home market.</p></div><a class="btn ghost" href={u('/communities/')}>All communities</a></div>
       <div class="cards">{withPhotos.map(c => <CommunityCard c={c} regionName={regionName(c.data.region)} />)}</div>
-      <Need title="Needed: Lowcountry, Midlands and Upstate photography" style="margin-top:32px">Everything above is Grand Strand. Charleston, Columbia and Greenville need licensed photography from IndigoOak Marketing or a commissioned shoot before this section can speak for the whole state.</Need>
+      <Need title="Needed: IndigoOak's own Lowcountry, Midlands and Upstate photography" style="margin-top:32px">The coast photographs are the brokerage's own. Charleston uses one licensed stock image and Columbia uses public-domain Library of Congress photographs; both should give way to a commissioned shoot before anything public.</Need>
     </div>
   </section>
 
@@ -106,7 +115,15 @@ const regionName = (id: string) => regions.find(r => r.id === id)?.data.name;
       </form>
     </div>
   </section>
-  <script>
+  <script define:vars={{ slides }}>
     document.querySelectorAll('form[data-form]').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); f.classList.add('sent'); }));
+    const els = [...document.querySelectorAll('#hero .slide')], dots = [...document.querySelectorAll('#hero .dots button')], cap = document.getElementById('hero-cap');
+    let i = 0, timer;
+    const show = n => { i = n; els.forEach((el, k) => el.classList.toggle('on', k === n)); dots.forEach((d, k) => k === n ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')); cap.innerHTML = `<b>${slides[n].place}</b><span>${slides[n].note}</span>`; };
+    const next = () => show((i + 1) % els.length);
+    const start = () => { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(next, 7000); };
+    dots.forEach(d => d.addEventListener('click', () => { show(+d.dataset.go); start(); }));
+    document.addEventListener('visibilitychange', () => document.hidden ? clearInterval(timer) : start());
+    start();
   </script>
 </Base>

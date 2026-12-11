@@ -7,13 +7,16 @@
   "brand": "indigooak",
   "intro": "IndigoOak's office for the capital city and the Midlands, opening in early 2027.",
   "sources": [
-    "columbia-opening"
+    "columbia-opening",
+    "columbia-photos"
   ],
   "needs": [
     "Street address",
     "Phone and email",
     "Broker-in-charge and leadership",
     "Opening date once set",
-    "Photography of Columbia and the Midlands"
-  ]
+    "IndigoOak's own Columbia photography, to replace the Library of Congress images"
+  ],
+  "photo": "/media/columbia-robert-mills-house.jpg",
+  "photoAlt": "The Robert Mills House in Columbia"
 }
