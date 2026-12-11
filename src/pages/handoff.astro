@@ -65,6 +65,7 @@ const feeds = mls.feeds.filter(f => f.status !== 'partner');
       <p>Every form on the site (saved search, listing inquiry, home valuation, relocation concierge, journal subscribe, office contact) carries a hidden <code>context</code> field naming where it came from. The forms currently confirm on the page only; no message is sent anywhere. Before launch, point them at a form service or the brokerage's CRM and decide who receives each context.</p>
 
       <h2 style="margin-top:48px">Editing and publishing</h2>
+      <figure class="figure" style="margin-top:18px;max-width:760px"><img src={u('/media/editor.jpg')} alt="The site editor showing the People collection entry for Denise Piper, with fields for name, title, group, office, headshot and bio" width="1366" height="900" loading="lazy" style="border:1px solid var(--line)"><figcaption>The editor on 11 December 2026, run against this site's own files: every collection opens, and a person's entry shows the fields staff will fill in.</figcaption></figure>
       <ul class="plain" style="max-width:70ch">
         <li>Content lives in plain files under <code>src/content</code>: one file per community, office, region, journal post and register entry.</li>
         <li>Staff can edit through the CMS at <a href={u('/admin/')}>/admin/</a> once a sign-in gateway is connected. Edits go to a draft queue and publish only when approved.</li>

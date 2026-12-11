@@ -106,6 +106,35 @@ collections:
       - { name: office, label: Office, widget: select, options: [charleston, columbia], required: false }
       - { name: sources, label: Source records, widget: list, required: false }
       - { name: body, label: Article, widget: markdown }
+  - name: data
+    label: Site data
+    files:
+      - name: partners
+        label: Partners
+        file: src/data/partners.json
+        fields:
+          - name: partners
+            label: Partners
+            widget: list
+            fields:
+              - { name: name, label: Name }
+              - { name: category, label: Category }
+              - { name: phone, label: Phone }
+              - { name: site, label: Website (without https://) }
+      - name: mls
+        label: Listing feeds
+        file: src/data/mls.json
+        fields:
+          - name: feeds
+            label: Feeds
+            widget: list
+            fields:
+              - { name: id, label: Id }
+              - { name: name, label: Name }
+              - { name: region, label: Region, required: false }
+              - { name: status, label: Status, widget: select, options: [not-connected, planned, connected, partner] }
+              - { name: when, label: When, required: false }
+              - { name: attribution, label: Attribution line }
   - name: sources
     label: Verification register
     folder: src/content/sources
