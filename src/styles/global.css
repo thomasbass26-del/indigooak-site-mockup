@@ -318,7 +318,7 @@ footer .legal .fine a{display:inline;color:inherit}
 .firm{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;padding:32px 0;border-top:1px solid var(--line)}
 .firm h3{font-size:clamp(28px,3vw,36px);margin:6px 0 0}
 .firm .since{font-family:Poppins,sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:6px 0 14px}
-.firm .addr{margin:0;display:grid;gap:16px;align-content:start}
+.firm .addr{margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px 20px;align-content:start}
 .firm .addr div{padding-left:14px;border-left:2px solid var(--blush)}
 .firm .addr dt{font-family:Poppins,sans-serif;font-weight:500;font-size:14px}
 .firm .addr dd{margin:4px 0 0;font-size:15px;color:var(--soft)}
