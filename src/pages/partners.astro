@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Need from '../components/Need.astro';
+import Sources from '../components/Sources.astro';
+import { u } from '../lib/site';
+import data from '../data/partners.json';
+const partners = data.partners;
+const groups: Record<string, string[]> = {
+  'Design and architecture': ['Interior Design', 'Architectural Services', 'Architects', 'Luxury Home Staging & Interior Design'],
+  'Building and trades': ['Custom Home Builder', 'Fence Installation', 'Hardwood Flooring Specialist'],
+  'Moving and organizing': ['Professional Organizer / Full-Service Move Manager', 'Professional Home Organization & Concierge Move Services'],
+  'Hospitality': ['Hotel & Restaurant'],
+};
+---
+<Base title="Partners">
+  <section class="phero" style="min-height:360px">
+    <div class="pic" style={`background:url(${u('/media/charleston-broad-street.jpg')}) 68% 28%/cover`}></div>
+    <div class="in"><h1 class="pair"><em>Our</em><b>partners</b></h1><p>The Charleston designers, builders and specialists IndigoOak features in its magazine.</p></div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <p class="lead rule" style="max-width:62ch">Preparing a home for market, or settling into a new one, usually takes more than an advisor. These are the firms IndigoOak works alongside and features in its magazine.</p>
+      {Object.entries(groups).map(([title, cats]) => { const rows = partners.filter(p => cats.includes(p.category)); return rows.length > 0 && <section style="margin-top:44px">
+        <div class="head"><div><h2 style="font-size:clamp(28px,3vw,36px)">{title}</h2></div></div>
+        <div class="hoods" style="margin-top:0;border-top:0">{rows.map(p => <div class="hood">
+          <h3>{p.name}</h3>
+          <p>{p.category}</p>
+          <p style="margin-top:8px"><a href={`tel:${p.phone.replace(/[^0-9]/g, '')}`}>{p.phone}</a><br><a href={`https://${p.site}`} rel="noopener">{p.site}</a></p>
+        </div>)}</div>
+      </section>; })}
+      <Need title="Needed before this page is public" style="margin-top:44px" items={['Confirmation that the magazine partner list is current', 'Each partner\'s agreement to appear on the website, and any logo files', 'Whether the partner programme is Charleston only or extends to Columbia']} />
+      <Sources ids={['magazine-partners']} />
+    </div>
+  </section>
+</Base>

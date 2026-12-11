@@ -57,6 +57,7 @@ const isCurrent = (href: string) => path.startsWith(u(href));
         <h2>Explore</h2>
         {nav.map(n => <a href={u(n.href)}>{n.label}</a>)}
         <a href={u('/people/')}>Our people</a>
+        <a href={u('/partners/')}>Partners</a>
         <a href={u('/relocation/')}>Relocation</a>
         <a href={u('/verification/')}>Verification register</a>
         <a href={u('/handoff/')}>Launch handoff</a>

@@ -1,0 +1,82 @@
+{
+  "partners": [
+    {
+      "name": "Alexandre Fleuren Interiors",
+      "category": "Interior Design",
+      "phone": "843-437-1396",
+      "site": "alexandrefleuren.com"
+    },
+    {
+      "name": "Camens Architectural Group",
+      "category": "Architectural Services",
+      "phone": "843-768-3800",
+      "site": "camensarchitecturalgroup.com"
+    },
+    {
+      "name": "Caplea Coe Architects, Inc",
+      "category": "Architects",
+      "phone": "843-577-6073",
+      "site": "capleacoe.com"
+    },
+    {
+      "name": "Conner III Homebuilders",
+      "category": "Custom Home Builder",
+      "phone": "843-694-1642",
+      "site": "conneriiihomebuilders.com"
+    },
+    {
+      "name": "CopeGrand Homes LLC",
+      "category": "Custom Home Builder",
+      "phone": "843-735-2364",
+      "site": "copegrandhomes.com"
+    },
+    {
+      "name": "Everything In Its Place",
+      "category": "Professional Organizer / Full-Service Move Manager",
+      "phone": "843-697-5052",
+      "site": "everythinginitsplacecharleston.com"
+    },
+    {
+      "name": "Haute Design Inc",
+      "category": "Interior Design",
+      "phone": "843-270-6030",
+      "site": "hautedesign.com"
+    },
+    {
+      "name": "Linden Creek",
+      "category": "Luxury Home Staging & Interior Design",
+      "phone": "843-259-2983",
+      "site": "linden-creek.com/charleston-sc"
+    },
+    {
+      "name": "Patriot Fence Company LLC",
+      "category": "Fence Installation",
+      "phone": "854-219-3588",
+      "site": "patriotfencecompanyllc.com"
+    },
+    {
+      "name": "RS Hardwood Flooring",
+      "category": "Hardwood Flooring Specialist",
+      "phone": "843-900-4880",
+      "site": "rshardwoodfloors.com"
+    },
+    {
+      "name": "Sapling LLC",
+      "category": "Interior Design",
+      "phone": "843-735-0529",
+      "site": "saplinghome.com"
+    },
+    {
+      "name": "SHIFT into Organized",
+      "category": "Professional Home Organization & Concierge Move Services",
+      "phone": "843-284-3151",
+      "site": "shiftintoorganized.com"
+    },
+    {
+      "name": "Zero George",
+      "category": "Hotel & Restaurant",
+      "phone": "843-817-7900",
+      "site": "zerogeorge.com"
+    }
+  ]
+}

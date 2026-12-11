@@ -47,6 +47,11 @@
       "status": "pass"
     },
     {
+      "name": "Seller: find a stager or builder",
+      "steps": "Sell → preparation step → Partners → every partner has a phone and website",
+      "status": "pass"
+    },
+    {
       "name": "Reader: journal subscribe",
       "steps": "Journal → open the latest article → back → email → subscribe",
       "status": "pass"

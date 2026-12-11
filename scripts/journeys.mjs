@@ -51,6 +51,10 @@ await journey('Visitor: find an agent by name', 'Offices → Charleston → advi
   await pg.click('a.btn.ghost[href$="/people/"]'); await pg.waitForURL(/\/people\/$/); const all = await pg.$$eval('.person', ps => ps.map(p => p.querySelector('h3').textContent + ' | ' + p.querySelector('p').textContent));
   if (all.length !== 24) throw new Error('expected 24 people, saw ' + all.length); if (!all.some(t => t.startsWith('Denise Piper | Real Estate Advisor, Broker Associate'))) throw new Error('title mismatch');
 });
+await journey('Seller: find a stager or builder', 'Sell → preparation step → Partners → every partner has a phone and website', async () => {
+  await pg.goto(U('/sell/')); await pg.click('a[href$="/partners/"]'); await pg.waitForURL(/\/partners\/$/);
+  const n = await pg.$$eval('.hood', hs => hs.filter(h => h.querySelector('a[href^="tel:"]') && h.querySelector('a[href^="https://"]')).length); if (n !== 13) throw new Error('expected 13 partners with phone and site, saw ' + n);
+});
 await journey('Reader: journal subscribe', 'Journal → open the latest article → back → email → subscribe', async () => {
   await pg.goto(U('/journal/')); const n = await pg.$$eval('.post', ps => ps.length); if (n < 4) throw new Error('expected 4 articles, saw ' + n);
   await pg.click('.post h2 a'); await pg.waitForURL(/\/journal\/[a-z0-9-]+\/$/); const h = await pg.textContent('h1'); if (!/Market Perspective/.test(h)) throw new Error('wrong article ' + h);
