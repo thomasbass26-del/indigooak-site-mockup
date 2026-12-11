@@ -325,3 +325,5 @@ footer .legal .fine a{display:inline;color:inherit}
 .firm .addr dd a{display:inline-block;margin-top:4px}
 .firm .addr .unc{display:block;font-size:12px;color:var(--soft);margin-top:4px;font-style:italic}
 @media (max-width:760px){.firm{grid-template-columns:minmax(0,1fr);gap:20px}}
+.pic.bg{background:var(--bg) var(--pos,center)/cover}
+@media (max-width:700px){.pic.bg{background-image:var(--bgm,var(--bg))}}

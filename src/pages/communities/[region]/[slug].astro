@@ -18,7 +18,7 @@ const servedBy = office ? `IndigoOak, ${office.data.name}` : region?.data.served
 ---
 <Base title={`${c.data.name}, ${region?.data.name}`}>
   <section class="phero">
-    {c.data.photo ? <div class="pic" style={`background:url(${u(c.data.photo)}) center/cover`}></div> : <div class="pic" style="background:linear-gradient(160deg,#53576f,#2b2d40)"></div>}
+    {c.data.photo ? <div class="pic bg" style={`--bg:url(${u(c.data.photo)});--bgm:url(${u((c.data.photo).replace('.jpg','-m.jpg'))});--pos:center`}></div> : <div class="pic" style="background:linear-gradient(160deg,#53576f,#2b2d40)"></div>}
     <div class="in"><a class="crumb" href={u(`/communities/${c.data.region}/`)}>{region?.data.name}</a><h1>{c.data.name}</h1><p>Served by {servedBy}.</p></div>
   </section>
   <section class="band">

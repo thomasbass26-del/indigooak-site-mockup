@@ -41,7 +41,7 @@ const slides = [
       <div class="offices">
         {offices.map(o => (
           <a class="office" href={u(`/offices/${o.id}/`)}>
-            {o.data.photo ? <div class="pic" style={`background:url(${u(o.data.photo)}) 70% 30%/cover`} aria-hidden="true"></div> : <div class="pic" style="background:linear-gradient(160deg,#53576f,#2b2d40)" aria-hidden="true"></div>}
+            {o.data.photo ? <div class="pic bg" style={`--bg:url(${u(o.data.photo)});--bgm:url(${u((o.data.photo).replace('.jpg','-m.jpg'))});--pos:70% 30%`} aria-hidden="true"></div> : <div class="pic" style="background:linear-gradient(160deg,#53576f,#2b2d40)" aria-hidden="true"></div>}
             <div class="txt"><span class={`tag${o.data.status === 'opening' ? ' soon' : ''}`}>{o.data.statusLabel}</span><h3 style="font-size:38px">{o.data.name}</h3><p>{o.data.intro}</p><span class="more">Visit the {o.data.name} office</span></div>
           </a>
         ))}

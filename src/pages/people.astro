@@ -16,7 +16,7 @@ const advisors = all.filter(p => p.data.group === 'advisors' || /Broker-in-Charg
 ---
 <Base title="Our people">
   <section class="phero" style="min-height:360px">
-    <div class="pic" style={`background:url(${u('/media/charleston-waterfront-park.jpg')}) center 55%/cover`}></div>
+    <div class="pic bg" style={`--bg:url(${u('/media/charleston-waterfront-park.jpg')});--bgm:url(${u(('/media/charleston-waterfront-park.jpg').replace('.jpg','-m.jpg'))});--pos:center 55%`}></div>
     <div class="in"><h1>Our people</h1><p>{advisors.length} agents and the team behind them, in the Charleston office. Columbia's team will be added as it is hired.</p></div>
   </section>
   <section class="band">

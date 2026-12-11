@@ -17,7 +17,7 @@ const communities = (await getCollection('communities')).filter(c => c.data.offi
 ---
 <Base title={`${o.data.name} office`}>
   <section class="phero">
-    {o.data.photo ? <div class="pic" style={`background:url(${u(o.data.photo)}) 68% 28%/cover`}></div> : <div class="pic" style="background:linear-gradient(160deg,#53576f,#2b2d40)"></div>}
+    {o.data.photo ? <div class="pic bg" style={`--bg:url(${u(o.data.photo)});--bgm:url(${u((o.data.photo).replace('.jpg','-m.jpg'))});--pos:68% 28%`}></div> : <div class="pic" style="background:linear-gradient(160deg,#53576f,#2b2d40)"></div>}
     <div class="in"><a class="crumb" href={u('/offices/')}>Offices</a><span class={`tag${o.data.status === 'opening' ? ' soon' : ''}`} style="display:block;width:max-content">{o.data.statusLabel}</span><h1>{o.data.name}</h1><p>{o.data.intro}</p></div>
   </section>
   <section class="band">

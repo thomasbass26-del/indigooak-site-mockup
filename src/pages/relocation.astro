@@ -9,7 +9,7 @@ const regions = (await getCollection('regions')).sort((a, b) => a.data.order - b
 ---
 <Base title="Relocating to South Carolina">
   <section class="phero" style="min-height:360px">
-    <div class="pic" style={`background:url(${u('/media/litchfield-beach.jpg')}) center 40%/cover`}></div>
+    <div class="pic bg" style={`--bg:url(${u('/media/litchfield-beach.jpg')});--bgm:url(${u(('/media/litchfield-beach.jpg').replace('.jpg','-m.jpg'))});--pos:center 40%`}></div>
     <div class="in"><h1>Relocation</h1><p>Moving to South Carolina from somewhere else. One conversation, then the right advisor in the right office.</p></div>
   </section>
   <section class="band">

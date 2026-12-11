@@ -11,7 +11,7 @@ const regions = (await getCollection('regions')).sort((a, b) => a.data.order - b
 ---
 <Base title="Buy a home in South Carolina">
   <section class="phero" style="min-height:360px">
-    <div class="pic" style={`background:url(${u('/media/north-myrtle-beach.jpg')}) center 60%/cover`}></div>
+    <div class="pic bg" style={`--bg:url(${u('/media/north-myrtle-beach.jpg')});--bgm:url(${u(('/media/north-myrtle-beach.jpg').replace('.jpg','-m.jpg'))});--pos:center 60%`}></div>
     <div class="in"><h1>Buy</h1><p>Search every connected MLS feed from one place. Filters live in the address bar, so any search can be shared or saved.</p></div>
   </section>
   <Search full />
