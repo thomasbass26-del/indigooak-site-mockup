@@ -313,3 +313,4 @@ a:not(.btn):not(.chip):not(.ccard):not(.logo):not(.office):not(nav a):hover{text
 @media(max-width:700px){.search .morewrap{grid-template-columns:1fr 1fr}}
 .fine{font-size:12.5px;line-height:1.6;color:#b6b9ca;margin:0}footer .legal{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start}footer .legal .fine{max-width:80ch}
 @media(max-width:700px){footer .legal{grid-template-columns:minmax(0,1fr)}}
+footer .legal .fine a{display:inline;color:inherit}
