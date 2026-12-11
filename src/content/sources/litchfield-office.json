@@ -1,8 +1,8 @@
 {
-  "claim": "The Litchfield Company's main office is at 14240 Ocean Highway #17, Pawleys Island, SC 29585, telephone (843) 237-4000.",
-  "source": "Pawleys Island business directory listing for The Litchfield Company",
-  "url": "https://pawleysisland.com/real-estate-co/the-litchfield-company",
+  "claim": "The Litchfield Company's Grand Strand offices: 14240 Ocean Highway, Pawleys Island, SC 29585 (company line 843-237-4000; Litchfield office 843-517-8080); Prince Creek, 100 Greenway Blvd., Murrells Inlet, SC 29576, 843-357-6940; Myrtle Beach, 1600 Farrow Parkway Suite B-7, Myrtle Beach, SC 29577, 843-353-0787; Georgetown, 627 Front St, Georgetown, SC 29440, 843-436-1300.",
+  "source": "The Litchfield Company website, Grand Strand office locations and site footer",
+  "url": "https://www.thelitchfieldcompany.com/pages/grand-strand",
   "checked": "2026-12-11",
-  "status": "needs-confirmation",
-  "note": "Third-party directory; the company's own site shows no address. Confirm with The Litchfield Company before publishing."
+  "status": "verified",
+  "note": "The company also lists Manning and Orangeburg offices under a separate brand (Front Porch Living) and a commercial arm (NAI The Litchfield Company); neither is shown on this site. Its area pages carry listing data only, no descriptive copy to reuse."
 }
