@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Need from '../components/Need.astro';
+import Sources from '../components/Sources.astro';
+import Person from '../components/Person.astro';
+import { u } from '../lib/site';
+import { getCollection } from 'astro:content';
+const all = (await getCollection('people')).sort((a, b) => a.data.order - b.data.order);
+const groups = [
+  { id: 'advisors', title: 'Real estate advisors', lead: 'The agents who list and sell with IndigoOak in Charleston.' },
+  { id: 'leadership', title: 'Leadership', lead: 'The co-presidents who formed IndigoOak and the brand ambassador who represents it.' },
+  { id: 'administrative', title: 'Agent operations', lead: 'The team that supports advisors and their clients through every transaction.' },
+  { id: 'marketing', title: 'Marketing and systems', lead: 'Brand, marketing and the systems advisors work in.' },
+];
+const advisors = all.filter(p => p.data.group === 'advisors' || /Broker-in-Charge/.test(p.data.title));
+---
+<Base title="Our people">
+  <section class="phero" style="min-height:360px">
+    <div class="pic" style={`background:url(${u('/media/charleston-waterfront-park.jpg')}) center 55%/cover`}></div>
+    <div class="in"><h1>Our people</h1><p>{advisors.length} agents and the team behind them, in the Charleston office. Columbia's team will be added as it is hired.</p></div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <nav class="chips" aria-label="Jump to a group" style="margin-bottom:8px">{groups.map(g => <a class="chip" href={`#${g.id}`}>{g.title}</a>)}</nav>
+      {groups.map(g => { const rows = all.filter(p => p.data.group === g.id); return rows.length > 0 && <section id={g.id} style="margin-top:48px">
+        <div class="head"><div><h2>{g.title}</h2><p class="lead" style="margin:8px 0 0">{g.lead}</p></div></div>
+        <div class="people">{rows.map(p => <Person p={p} />)}</div>
+      </section>; })}
+      <Need title="Needed for every person" style="margin-top:48px" items={['Headshots as original files (the current site shows some; the originals are needed for print-quality display)', 'A short bio in each person\'s own words', 'Direct phone and email where each person wants them shown', 'License numbers and any designations the Advertising Standards require beside an agent\'s name']} />
+      <Sources ids={['charleston-agents', 'charleston-management']} />
+      <p style="margin-top:24px">Interested in joining the team? <a href={u('/offices/charleston/#contact')}>Contact the Charleston office</a>.</p>
+    </div>
+  </section>
+</Base>

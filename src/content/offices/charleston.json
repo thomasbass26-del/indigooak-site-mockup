@@ -21,12 +21,14 @@
   "sources": [
     "charleston-address",
     "charleston-leadership",
-    "housingwire-launch"
+    "housingwire-launch",
+    "charleston-management",
+    "charleston-agents"
   ],
   "needs": [
     "Office hours",
     "An introduction in the office's own words",
-    "Agent roster with headshots, bios and license details",
-    "Confirmation of the 18 Broad Street, 2nd Floor, Suite 8 address that appears in the current site footer"
+    "Confirmation of the 18 Broad Street, 2nd Floor, Suite 8 address that appears in the current site footer",
+    "Headshots, bios, direct contact details and license numbers for each person on the team page"
   ]
 }

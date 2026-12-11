@@ -1,0 +1,16 @@
+{
+  "name": "Victoria Ubina",
+  "title": "Real Estate Advisor",
+  "group": "advisors",
+  "office": "charleston",
+  "order": 20,
+  "sources": [
+    "charleston-agents"
+  ],
+  "needs": [
+    "Headshot",
+    "Short bio in their own words",
+    "Direct phone and email",
+    "License number as the Advertising Standards require"
+  ]
+}

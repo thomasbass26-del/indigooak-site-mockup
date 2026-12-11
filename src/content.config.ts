@@ -65,6 +65,23 @@ const journal = defineCollection({
   }),
 });
 
+const people = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/people' }),
+  schema: z.object({
+    name: z.string(),
+    title: z.string(),
+    group: z.enum(['leadership', 'administrative', 'marketing', 'advisors']),
+    office: z.string(),
+    order: z.number(),
+    photo: z.string().optional(),
+    bio: z.string().optional(),
+    phone: z.string().optional(),
+    email: z.string().optional(),
+    sources: z.array(z.string()).default([]),
+    needs: z.array(z.string()).default([]),
+  }),
+});
+
 const sources = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/sources' }),
   schema: z.object({
@@ -77,4 +94,4 @@ const sources = defineCollection({
   }),
 });
 
-export const collections = { regions, offices, communities, journal, sources };
+export const collections = { regions, offices, communities, journal, people, sources };

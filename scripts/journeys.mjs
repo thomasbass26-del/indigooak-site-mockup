@@ -46,6 +46,11 @@ await journey('Visitor: office page and contact form', 'Offices → Charleston �
   await pg.goto(U('/offices/')); await pg.click('a.office[href$="/offices/charleston/"]'); await pg.waitForURL(/charleston\/$/); const t = await pg.textContent('aside.info'); if (!/716 Meeting Street/.test(t)) throw new Error('address missing');
   await pg.fill('#c-name', 'Test'); await pg.fill('#c-email', 'test@example.com'); await pg.click('#contact form button'); await pg.waitForSelector('#contact form.sent .done', { state: 'visible' });
 });
+await journey('Visitor: find an agent by name', 'Offices → Charleston → advisors → Our people → every advisor and team member listed with a title', async () => {
+  await pg.goto(U('/offices/charleston/')); const n = await pg.$$eval('.people .person', ps => ps.length); if (n !== 14) throw new Error('expected 14 advisors, saw ' + n);
+  await pg.click('a.btn.ghost[href$="/people/"]'); await pg.waitForURL(/\/people\/$/); const all = await pg.$$eval('.person', ps => ps.map(p => p.querySelector('h3').textContent + ' | ' + p.querySelector('p').textContent));
+  if (all.length !== 21) throw new Error('expected 21 people, saw ' + all.length); if (!all.some(t => t.startsWith('Denise Piper | Real Estate Advisor, Broker Associate'))) throw new Error('title mismatch');
+});
 await journey('Reader: journal subscribe', 'Journal → email → subscribe', async () => {
   await pg.goto(U('/journal/')); await pg.fill('#journal-subscribe-email', 'test@example.com'); await pg.click('form.lead button'); await pg.waitForSelector('form.lead.sent .done', { state: 'visible' });
 });

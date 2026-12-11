@@ -1,0 +1,12 @@
+---
+import { u } from '../lib/site';
+interface Props { p: any }
+const { p } = Astro.props;
+const initials = p.data.name.split(' ').map((w: string) => w[0]).join('');
+---
+<div class="person">
+  {p.data.photo ? <img class="face" src={u(p.data.photo)} alt={p.data.name} loading="lazy"> : <div class="face blank" aria-hidden="true"><span>{initials}</span>Headshot needed</div>}
+  <h3>{p.data.name}</h3>
+  <p>{p.data.title}</p>
+  {(p.data.phone || p.data.email) && <p class="contact">{p.data.phone && <a href={`tel:${p.data.phone.replace(/[^0-9]/g, '')}`}>{p.data.phone}</a>}{p.data.email && <a href={`mailto:${p.data.email}`}>{p.data.email}</a>}</p>}
+</div>

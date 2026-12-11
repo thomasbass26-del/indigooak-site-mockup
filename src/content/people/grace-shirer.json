@@ -1,0 +1,16 @@
+{
+  "name": "Grace Shirer",
+  "title": "Agent Systems Support",
+  "group": "marketing",
+  "office": "charleston",
+  "order": 8,
+  "sources": [
+    "charleston-management"
+  ],
+  "needs": [
+    "Headshot",
+    "Short bio in their own words",
+    "Direct phone and email",
+    "License number as the Advertising Standards require"
+  ]
+}

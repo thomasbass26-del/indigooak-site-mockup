@@ -1,0 +1,16 @@
+{
+  "name": "Marne Steen",
+  "title": "Agent Support",
+  "group": "administrative",
+  "office": "charleston",
+  "order": 5,
+  "sources": [
+    "charleston-management"
+  ],
+  "needs": [
+    "Headshot",
+    "Short bio in their own words",
+    "Direct phone and email",
+    "License number as the Advertising Standards require"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Mimi Robinson",
+  "title": "Talent Acquisition",
+  "group": "administrative",
+  "office": "charleston",
+  "order": 6,
+  "sources": [
+    "charleston-management"
+  ],
+  "needs": [
+    "Headshot",
+    "Short bio in their own words",
+    "Direct phone and email",
+    "License number as the Advertising Standards require"
+  ]
+}

@@ -37,6 +37,24 @@ collections:
       - { name: sources, label: Source records, widget: list, required: false, hint: "Ids from the Verification register" }
       - { name: needs, label: Still needed, widget: list, required: false }
       - { name: body, label: Description, widget: markdown, required: false }
+  - name: people
+    label: People
+    label_singular: Person
+    folder: src/content/people
+    extension: json
+    create: true
+    fields:
+      - { name: name, label: Name }
+      - { name: title, label: Title, hint: "Exactly as it should appear" }
+      - { name: group, label: Group, widget: select, options: [leadership, administrative, marketing, advisors] }
+      - { name: office, label: Office, widget: select, options: [charleston, columbia] }
+      - { name: order, label: Order, widget: number }
+      - { name: photo, label: Headshot, widget: image, required: false }
+      - { name: bio, label: Short bio, widget: text, required: false }
+      - { name: phone, label: Direct phone, required: false }
+      - { name: email, label: Email, required: false }
+      - { name: sources, label: Source records, widget: list, required: false }
+      - { name: needs, label: Still needed, widget: list, required: false }
   - name: offices
     label: Offices
     folder: src/content/offices

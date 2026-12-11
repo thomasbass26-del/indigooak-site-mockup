@@ -42,6 +42,11 @@
       "status": "pass"
     },
     {
+      "name": "Visitor: find an agent by name",
+      "steps": "Offices → Charleston → advisors → Our people → every advisor and team member listed with a title",
+      "status": "pass"
+    },
+    {
       "name": "Reader: journal subscribe",
       "steps": "Journal → email → subscribe",
       "status": "pass"
