@@ -1,10 +1,11 @@
 {
   "name": "Midlands",
   "order": 2,
-  "summary": "Columbia and the center of the state.",
+  "summary": "Columbia, Lake Murray and the center of the state.",
   "mls": "cmls",
   "servedBy": "IndigoOak, Columbia (opening early 2027)",
   "photo": "/media/columbia-state-house.jpg",
   "photoAlt": "The South Carolina State House in Columbia",
-  "photoCredit": "Photograph by Carol M. Highsmith, Library of Congress; no known restrictions."
+  "photoCredit": "Photograph by Carol M. Highsmith, Library of Congress; no known restrictions.",
+  "intro": "Columbia's established neighborhoods lie within a few minutes of the State House and the university: Shandon, the city's first suburb, Heathwood, Lake Katherine and the city of Forest Acres. Northeast, the country-club and master-planned communities of WildeWood, WoodCreek Farms and Lake Carolina run toward Blythewood. West and north, 620 miles of Lake Murray shoreline reach from Lexington to Chapin."
 }

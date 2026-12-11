@@ -13,6 +13,7 @@ const regions = defineCollection({
     mls: z.string(),
     servedBy: z.string(),
     alsoNote: z.string().optional(),
+    intro: z.string().optional(),
   }),
 });
 
@@ -51,6 +52,8 @@ const communities = defineCollection({
     photoCredit: z.string().optional(),
     status: z.enum(['published', 'draft']).default('draft'),
     neighborhoods: z.array(z.string()).default([]),
+    area: z.string().optional(),
+    neighborhoodsNote: z.string().optional(),
     sources: z.array(z.string()).default([]),
     needs: z.array(z.string()).default([]),
   }),

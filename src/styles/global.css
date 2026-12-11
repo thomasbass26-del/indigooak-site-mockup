@@ -327,3 +327,4 @@ footer .legal .fine a{display:inline;color:inherit}
 @media (max-width:760px){.firm{grid-template-columns:minmax(0,1fr);gap:20px}}
 .pic.bg{background:var(--bg) var(--pos,center)/cover}
 @media (max-width:700px){.pic.bg{background-image:var(--bgm,var(--bg))}}
+h3.area{font-family:Poppins,sans-serif;font-weight:500;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--indigo);padding-bottom:10px;border-bottom:1px solid var(--line)}

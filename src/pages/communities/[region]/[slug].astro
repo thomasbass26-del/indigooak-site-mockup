@@ -26,7 +26,7 @@ const servedBy = office ? `IndigoOak, ${office.data.name}` : region?.data.served
       <div class="prose">
         <h2>About {c.data.name}</h2>
         <Content />
-        {c.data.neighborhoods.length > 0 && <div style="margin-top:28px"><h3>Neighborhoods in {c.data.name}</h3><p class="note" style="margin:4px 0 12px">As named in IndigoOak's current neighborhood guide. Each will get its own page once IndigoOak writes it.</p><div class="chips">{c.data.neighborhoods.map(n => <span class="chip">{n}</span>)}</div></div>}
+        {c.data.neighborhoods.length > 0 && <div style="margin-top:28px"><h3>Neighborhoods in {c.data.name}</h3><p class="note" style="margin:4px 0 12px">{c.data.neighborhoodsNote ?? "As named in IndigoOak's current neighborhood guide. Each will get its own page once IndigoOak writes it."}</p><div class="chips">{c.data.neighborhoods.map(n => <span class="chip">{n}</span>)}</div></div>}
         {c.data.status === 'draft' && <Need title="Draft page" style="margin-top:18px">This page is a placeholder with verified facts only. IndigoOak writes the description, confirms the boundaries and supplies photography before it is published.</Need>}
         {c.data.needs.length > 0 && <Need title="Needed for this page" style="margin-top:18px" items={c.data.needs} />}
         <Sources ids={c.data.sources} />

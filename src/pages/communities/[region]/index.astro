@@ -11,6 +11,8 @@ export async function getStaticPaths() {
 }
 const { r } = Astro.props;
 const communities = (await getCollection('communities')).filter(c => c.data.region === r.id).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const areaOrder = ['In town', 'Forest Acres and the east side', 'Northeast Columbia', 'Lake Murray and Lexington'];
+const areas = [...new Set(communities.map(c => c.data.area ?? 'Elsewhere'))].sort((a, b) => (areaOrder.indexOf(a) + 1 || 99) - (areaOrder.indexOf(b) + 1 || 99));
 ---
 <Base title={`${r.data.name} communities`}>
   <section class="phero">
@@ -21,7 +23,8 @@ const communities = (await getCollection('communities')).filter(c => c.data.regi
   <section class="band">
     <div class="wrap">
       <div class="head"><div><h2>Communities in the {r.data.name}</h2><p class="lead" style="margin:8px 0 0">Served by {r.data.servedBy}.</p>{r.data.alsoNote && <p class="note" style="margin:8px 0 0">{r.data.alsoNote} <a href={u('/offices/')}>Offices</a></p>}</div></div>
-      <div class="cards">{communities.map(c => <CommunityCard c={c} />)}</div>
+      {r.data.intro && <p class="lead rule" style="max-width:66ch;margin-top:28px">{r.data.intro}</p>}
+      {areas.length > 1 ? areas.map(a => <section style="margin-top:40px"><h3 class="area">{a}</h3><div class="cards" style="margin-top:14px">{communities.filter(c => (c.data.area ?? 'Elsewhere') === a).map(c => <CommunityCard c={c} />)}</div></section>) : <div class="cards">{communities.map(c => <CommunityCard c={c} />)}</div>}
       <Feed id={r.data.mls} />
       {r.data.photoCredit && <p class="note" style="margin-top:20px">{r.data.photoCredit}</p>}
     </div>
