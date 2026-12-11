@@ -4,13 +4,17 @@ region: "lowcountry"
 office: "charleston"
 mls: "ctmls"
 status: "draft"
+photo: "/media/kiawah-island.jpg"
+photoAlt: "Kiawah Island from the air, houses between the golf course and the beach"
+photoCredit: "Photograph by Carol M. Highsmith, Library of Congress; no known restrictions."
 sources:
+  - "charleston-photos-loc"
   - "charleston-communities"
   - "charleston-relocation-copy"
 needs:
   - "Confirm the description below, taken from the current site's relocation page, or replace it"
   - "Boundaries or a map reference"
-  - "Licensed photography"
+  - "IndigoOak's own photography, to replace the Library of Congress aerial"
   - "Saved search in Charleston Trident MLS terms"
 ---
 

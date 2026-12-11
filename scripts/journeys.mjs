@@ -18,7 +18,7 @@ await journey('Buyer: search from the home page with filters in the URL', 'Home 
   await pg.fill('#saved-search-name', 'Test'); await pg.fill('#saved-search-email', 'test@example.com'); await pg.click('form.lead button'); await pg.waitForSelector('form.lead.sent .done', { state: 'visible' });
 });
 await journey('Buyer: find a community without knowing the office', 'Communities → Grand Strand hub → Pawleys Island → ask about it', async () => {
-  await pg.goto(U('/communities/')); await pg.click('a[href$="/communities/grand-strand/"]:has-text("Grand Strand hub")'); await pg.waitForURL(/grand-strand\/$/);
+  await pg.goto(U('/communities/')); await pg.click('.region-feature a[href$="/communities/grand-strand/"]'); await pg.waitForURL(/grand-strand\/$/);
   await pg.click('a.ccard[href$="/pawleys-island/"]'); await pg.waitForURL(/pawleys-island\/$/); const h = await pg.textContent('h1'); if (h.trim() !== 'Pawleys Island') throw new Error('wrong page ' + h);
   await pg.fill('input[name=name]', 'Test'); await pg.fill('input[name=email]', 'test@example.com'); await pg.click('form.lead button'); await pg.waitForSelector('form.lead.sent .done', { state: 'visible' });
 });
@@ -40,7 +40,7 @@ await journey('Buyer: saved homes stay on this device', 'Listing → Save this h
   await pg.goto(U('/buy/listing/')); await pg.click('#save'); await pg.goto(U('/buy/')); if (await pg.isVisible('#saved-wrap')) throw new Error('unsave failed');
 });
 await journey('Buyer: every community page has a permanent URL that resolves', 'Open each community link from the directory', async () => {
-  await pg.goto(U('/communities/')); const links = await pg.$$eval('ul.list a', as => as.map(a => a.getAttribute('href'))); if (links.length < 30) throw new Error('only ' + links.length + ' links');
+  await pg.goto(U('/communities/')); const links = await pg.$$eval('.dir a', as => as.map(a => a.getAttribute('href'))); if (links.length < 30) throw new Error('only ' + links.length + ' links');
   for (const l of links) { const r = await pg.goto('http://localhost:' + port + l); if (r.status() !== 200) throw new Error(l + ' → ' + r.status()); }
 });
 await journey('Seller: request a home valuation', 'Sell → fill the valuation form → confirmation', async () => {

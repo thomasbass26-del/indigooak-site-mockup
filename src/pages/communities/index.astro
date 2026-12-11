@@ -1,28 +1,58 @@
 ---
 import Base from '../../layouts/Base.astro';
-import CommunityCard from '../../components/CommunityCard.astro';
 import Need from '../../components/Need.astro';
+import Sources from '../../components/Sources.astro';
 import { u } from '../../lib/site';
 import { getCollection } from 'astro:content';
 const regions = (await getCollection('regions')).sort((a, b) => a.data.order - b.data.order);
-const communities = (await getCollection('communities')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const all = (await getCollection('communities')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const slug = (c: any) => c.id.split('/').pop();
+const href = (c: any) => u(`/communities/${c.data.region}/${slug(c)}/`);
+const m = (p: string) => p.replace('.jpg', '-m.jpg');
+const total = all.length;
 ---
 <Base title="Communities across South Carolina">
-  <section class="band" style="padding-bottom:0">
-    <div class="wrap">
-      <span class="kicker">Communities</span>
-      <h1 style="font-size:clamp(36px,5vw,60px)">Every community, one permanent page</h1>
-      <p class="lead" style="margin-top:14px;max-width:60ch">Each community page keeps the same address for good, names the office that serves it, and will carry its own saved search in the local MLS.</p>
+  <link slot="head" rel="preload" as="image" href={u('/media/kiawah-beach.jpg')} media="(min-width: 701px)" fetchpriority="high">
+  <link slot="head" rel="preload" as="image" href={u('/media/kiawah-beach-m.jpg')} media="(max-width: 700px)" fetchpriority="high">
+  <section class="phero tall">
+    <div class="pic bg" style={`--bg:url(${u('/media/kiawah-beach.jpg')});--bgm:url(${u('/media/kiawah-beach-m.jpg')});--pos:center 62%`}></div>
+    <div class="in">
+      <h1 class="pair"><em>Where you'll live</em><b>across South Carolina</b></h1>
+      <p style="max-width:52ch">{total} communities in four regions, from the Charleston peninsula to the Blue Ridge foothills. Every community keeps one address on this site, names the office that serves it, and carries its own search in the local MLS.</p>
+      <nav class="regnav" aria-label="Regions">{regions.map(r => <a href={`#${r.id}`}>{r.data.name}</a>)}</nav>
     </div>
   </section>
-  {regions.map(r => {
-    const list = communities.filter(c => c.data.region === r.id);
-    return <section class="band" style="padding-bottom:0">
+
+  {regions.map((r, i) => {
+    const list = all.filter(c => c.data.region === r.id);
+    const withPhoto = list.filter(c => c.data.photo);
+    const lead = withPhoto[0];
+    const rest = withPhoto.slice(1, 3);
+    return <section class={`region-feature${i % 2 ? ' flip' : ''}`} id={r.id}>
       <div class="wrap">
-        <div class="head"><div><h2><a href={u(`/communities/${r.id}/`)} style="text-decoration:none">{r.data.name}</a></h2><p class="lead" style="margin:8px 0 0">{r.data.summary} Served by {r.data.servedBy}.</p></div><a class="btn ghost" href={u(`/communities/${r.id}/`)}>{r.data.name} hub</a></div>
-        <ul class="list">{list.map(c => <li><a href={u(`/communities/${r.id}/${c.id.split('/').pop()}/`)}><span>{c.data.name}</span><small>{c.data.status === 'draft' ? 'Draft' : 'Published'}</small></a></li>)}</ul>
+        <div class="rf-grid">
+          <div class="rf-text">
+            <span class="kicker">{r.data.servedBy}</span>
+            <h2><a href={u(`/communities/${r.id}/`)}>{r.data.name}</a></h2>
+            <p class="lead">{r.data.summary}</p>
+            {r.data.intro && <p class="rf-intro">{r.data.intro}</p>}
+            <p><a class="btn" href={u(`/communities/${r.id}/`)}>Explore the {r.data.name}</a></p>
+          </div>
+          <div class="rf-pics">
+            {lead ? <a class="rf-pic big" href={href(lead)}><img src={u(lead.data.photo)} srcset={`${u(m(lead.data.photo))} 900w, ${u(lead.data.photo)} 1800w`} sizes="(max-width:760px) 100vw, 44vw" alt={lead.data.photoAlt ?? ''} loading={i === 0 ? 'eager' : 'lazy'} width="1800" height="1200"><span>{lead.data.name}</span></a> : <div class="rf-pic big blank"><span>Photography needed</span></div>}
+            {rest.map(c => <a class="rf-pic" href={href(c)}><img src={u(m(c.data.photo))} alt={c.data.photoAlt ?? ''} loading="lazy" width="900" height="600"><span>{c.data.name}</span></a>)}
+          </div>
+        </div>
+        <ul class="dir" aria-label={`Communities in the ${r.data.name}`}>{list.map(c => <li><a href={href(c)}>{c.data.name}{c.data.area && <small>{c.data.area}</small>}</a></li>)}</ul>
       </div>
     </section>;
   })}
-  <section class="band"><div class="wrap"><Need title="Needed: the community list" items={['Charleston: confirm the 20 areas carried over from the current site, and the order they should appear in', 'Grand Strand: The Litchfield Company\'s list of communities', 'Midlands and Upstate: which neighborhoods and lake communities to launch with']} /></div></section>
+
+  <section class="band">
+    <div class="wrap">
+      <p class="note" style="max-width:70ch">Every community page is a draft until IndigoOak reviews it. Photographs are IndigoOak's own on the Grand Strand; elsewhere they are public-domain images from the Library of Congress and the U.S. Geological Survey, credited on each page, standing in until the brokerage's photography is made.</p>
+      <Need title="Needed: the community list" style="margin-top:28px" items={['Charleston: confirm the 20 areas carried over from the current site, and the order they should appear in', 'Grand Strand: The Litchfield Company\'s list of communities', 'Midlands and Upstate: which neighborhoods and lake communities to launch with']} />
+      <Sources ids={['charleston-communities','charleston-photos-loc','columbia-photos','greenville-photos']} />
+    </div>
+  </section>
 </Base>
