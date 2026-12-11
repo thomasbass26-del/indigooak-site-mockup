@@ -63,6 +63,9 @@ const journal = defineCollection({
     summary: z.string(),
     author: z.string(),
     status: z.enum(['published', 'draft']).default('draft'),
+    link: z.string().optional(),
+    office: z.string().optional(),
+    sources: z.array(z.string()).default([]),
   }),
 });
 

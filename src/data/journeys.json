@@ -48,7 +48,7 @@
     },
     {
       "name": "Reader: journal subscribe",
-      "steps": "Journal → email → subscribe",
+      "steps": "Journal → open the latest article → back → email → subscribe",
       "status": "pass"
     },
     {

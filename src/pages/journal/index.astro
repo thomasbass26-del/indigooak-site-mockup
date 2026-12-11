@@ -2,18 +2,27 @@
 import Base from '../../layouts/Base.astro';
 import Need from '../../components/Need.astro';
 import LeadForm from '../../components/LeadForm.astro';
+import Sources from '../../components/Sources.astro';
+import { u } from '../../lib/site';
 import { getCollection } from 'astro:content';
 const posts = (await getCollection('journal')).filter(p => p.data.status === 'published').sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 ---
 <Base title="Journal">
   <section class="band">
     <div class="wrap">
       <span class="kicker">Journal</span>
       <h1 style="font-size:clamp(36px,5vw,60px)">Notes from the offices</h1>
-      <p class="lead" style="margin-top:14px;max-width:60ch">Market notes, community guides and news from IndigoOak, written by the people in each office and published through the site's editor.</p>
-      {posts.length === 0 ? <div class="empty" style="margin-top:30px">No articles yet. The first ones are written and published by IndigoOak staff; nothing here is generated.</div> : <ul class="list">{posts.map(p => <li><a href="#"><span>{p.data.title}</span><small>{p.data.date.toLocaleDateString('en-US', { dateStyle: 'medium' })}</small></a></li>)}</ul>}
-      <div class="split" style="margin-top:40px"><div><h2>Hear when something is published</h2><p class="lead" style="margin-top:8px">A short note from IndigoOak when a new article goes up. No more than that.</p></div><div class="info"><LeadForm context="journal-subscribe" fields={['email']} button="Subscribe" done="Thank you. On the live site this adds you to the journal list in the email tool, which is an open decision." compact /></div></div>
-      <Need title="Needed: journal plan" style="margin-top:30px" items={['Who writes and approves articles', 'The first three topics', 'Whether the existing "New & Noteworthy" page on the current site carries over']} />
+      <p class="lead" style="margin-top:14px;max-width:60ch">Market perspectives, community guides and news from IndigoOak, written by the people in each office and published through the site's editor.</p>
+      {posts.length === 0 ? <div class="empty" style="margin-top:30px">No articles yet.</div> : <div class="posts">{posts.map(p => <article class="post">
+        <time datetime={p.data.date.toISOString().slice(0, 10)}>{fmt(p.data.date)}</time>
+        <h2><a href={u(`/journal/${p.id}/`)}>{p.data.title}</a></h2>
+        <p>{p.data.summary}</p>
+        <a class="more" href={u(`/journal/${p.id}/`)}>Read</a>
+      </article>)}</div>}
+      <Sources ids={['journal-market-perspectives']} />
+      <div class="split" style="margin-top:48px"><div><h2>Hear when something is published</h2><p class="lead" style="margin-top:8px">A short note from IndigoOak when a new article goes up. No more than that.</p></div><div class="info"><LeadForm context="journal-subscribe" fields={['email']} button="Subscribe" done="Thank you. On the live site this adds you to the journal list in the email tool, which is an open decision." compact /></div></div>
+      <Need title="Needed: journal plan" style="margin-top:30px" items={['Whether the Market Perspective series moves here in full or stays on the current site', 'Who writes and approves articles, and whose name goes on them', 'Columbia and Upstate topics once those offices contribute']} />
     </div>
   </section>
 </Base>

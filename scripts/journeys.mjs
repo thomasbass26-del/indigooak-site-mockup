@@ -51,7 +51,10 @@ await journey('Visitor: find an agent by name', 'Offices → Charleston → advi
   await pg.click('a.btn.ghost[href$="/people/"]'); await pg.waitForURL(/\/people\/$/); const all = await pg.$$eval('.person', ps => ps.map(p => p.querySelector('h3').textContent + ' | ' + p.querySelector('p').textContent));
   if (all.length !== 24) throw new Error('expected 24 people, saw ' + all.length); if (!all.some(t => t.startsWith('Denise Piper | Real Estate Advisor, Broker Associate'))) throw new Error('title mismatch');
 });
-await journey('Reader: journal subscribe', 'Journal → email → subscribe', async () => {
+await journey('Reader: journal subscribe', 'Journal → open the latest article → back → email → subscribe', async () => {
+  await pg.goto(U('/journal/')); const n = await pg.$$eval('.post', ps => ps.length); if (n < 4) throw new Error('expected 4 articles, saw ' + n);
+  await pg.click('.post h2 a'); await pg.waitForURL(/\/journal\/[a-z0-9-]+\/$/); const h = await pg.textContent('h1'); if (!/Market Perspective/.test(h)) throw new Error('wrong article ' + h);
+  const ext = await pg.getAttribute('a.btn[rel=noopener]', 'href'); if (!/indigooakrealestate\.com/.test(ext)) throw new Error('no link to the original');
   await pg.goto(U('/journal/')); await pg.fill('#journal-subscribe-email', 'test@example.com'); await pg.click('form.lead button'); await pg.waitForSelector('form.lead.sent .done', { state: 'visible' });
 });
 await journey('Visitor: home hero alternates Charleston and Columbia', 'Home → second slide shows Columbia caption', async () => {

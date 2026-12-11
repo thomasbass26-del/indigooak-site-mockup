@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import Sources from '../../components/Sources.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import { u } from '../../lib/site';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  const posts = (await getCollection('journal')).filter(p => p.data.status === 'published');
+  return posts.map(p => ({ params: { slug: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const { Content } = await render(p);
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+---
+<Base title={p.data.title}>
+  <section class="band">
+    <div class="wrap">
+      <p class="crumbs"><a href={u('/journal/')}>← Journal</a></p>
+      <article class="article">
+        <span class="kicker">{p.data.office === 'charleston' ? 'Charleston' : 'IndigoOak'} · <time datetime={p.data.date.toISOString().slice(0, 10)}>{fmt(p.data.date)}</time></span>
+        <h1 style="font-size:clamp(34px,4.6vw,54px);margin:0 0 6px">{p.data.title}</h1>
+        <p class="note" style="margin:0 0 28px">By {p.data.author}</p>
+        <div class="prose"><Content /></div>
+        {p.data.link && <a class="btn" href={p.data.link} rel="noopener" style="margin-top:24px">Read the full article on the current site</a>}
+        <Sources ids={p.data.sources} />
+      </article>
+      <div class="split" style="margin-top:56px"><div><h2>Hear when something is published</h2><p class="lead" style="margin-top:8px">A short note from IndigoOak when a new article goes up.</p></div><div class="info"><LeadForm context="journal-subscribe" fields={['email']} button="Subscribe" done="Thank you. On the live site this adds you to the journal list." compact /></div></div>
+    </div>
+  </section>
+</Base>

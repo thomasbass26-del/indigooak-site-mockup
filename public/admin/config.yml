@@ -102,6 +102,9 @@ collections:
       - { name: author, label: Author }
       - { name: summary, label: Summary, widget: text }
       - { name: status, label: Status, widget: select, options: [draft, published], default: draft }
+      - { name: link, label: Original article URL, required: false }
+      - { name: office, label: Office, widget: select, options: [charleston, columbia], required: false }
+      - { name: sources, label: Source records, widget: list, required: false }
       - { name: body, label: Article, widget: markdown }
   - name: sources
     label: Verification register
