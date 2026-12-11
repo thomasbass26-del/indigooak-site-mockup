@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Sources from '../../components/Sources.astro';
 import { u } from '../../lib/site';
 import { getCollection } from 'astro:content';
+import firms from '../../data/firms.json';
 const offices = (await getCollection('offices')).sort((a, b) => a.data.order - b.data.order);
 ---
 <Base title="Offices">
@@ -18,9 +19,23 @@ const offices = (await getCollection('offices')).sort((a, b) => a.data.order - b
           </a>
         ))}
       </div>
-      <h2 style="margin-top:60px">Partner offices</h2>
-      <p class="lead" style="margin-top:10px">The Litchfield Company in Pawleys Island and Blackstream International in Greenville, Charleston, Landrum, Six Mile and Bluffton.</p>
-      <Sources ids={['housingwire-launch','blackstream-offices']} />
+      <h2 style="margin-top:60px">The companies behind IndigoOak</h2>
+      <p class="lead" style="margin-top:10px;max-width:62ch">IndigoOak is a joint venture of The Litchfield Company and Blackstream International, so a client's reach runs from the Grand Strand to the Blue Ridge foothills through their offices.</p>
+      <div class="firms">
+        {firms.firms.map(f => <section class="firm">
+          <div>
+            <span class="kicker">{f.role}</span>
+            <h3>{f.name}</h3>
+            <p class="since">{f.since}</p>
+            <p>{f.blurb}</p>
+            <p><a href={`https://${f.site}`} rel="noopener">{f.site}</a> · <a href={u(`/communities/${f.region}/`)}>Communities</a></p>
+          </div>
+          <dl class="addr">
+            {f.offices.map(o => <div><dt>{o.name}</dt><dd>{o.address.map(l => <span style="display:block">{l}</span>)}{o.phone && <a href={`tel:${o.phone.replace(/[^0-9]/g, '')}`}>{o.phone}</a>}{o.unconfirmed && <small class="unc">Directory listing, to be confirmed</small>}</dd></div>)}
+          </dl>
+        </section>)}
+      </div>
+      <Sources ids={['housingwire-launch','litchfield-company','litchfield-office','blackstream-offices','blackstream-landrum']} />
     </div>
   </section>
 </Base>
