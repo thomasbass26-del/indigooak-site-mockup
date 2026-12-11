@@ -281,3 +281,25 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
   .band{padding:18px 0!important}.split{grid-template-columns:minmax(0,1fr)!important}
   img{max-width:60%;page-break-inside:avoid}
 }
+
+/* design character: the brand's own pairing from its marketing piece, an italic serif line over a bold uppercase sans line */
+.pair{display:grid;gap:0;line-height:1}
+.pair em{font-style:italic;font-weight:400;font-size:clamp(40px,6.2vw,80px);letter-spacing:-.01em}
+.pair b{font:600 clamp(22px,3.4vw,46px)/1.05 var(--sans);text-transform:uppercase;letter-spacing:.02em;margin-top:6px}
+.lead.rule{border-left:2px solid var(--blush);padding-left:18px}
+.facts-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts-strip div{padding:26px 24px 26px 0;display:grid;gap:2px}
+.facts-strip div+div{border-left:1px solid var(--line);padding-left:24px}
+.facts-strip dt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--blush-ink)}
+.facts-strip dd{margin:0;font:400 clamp(40px,4.4vw,56px)/1 var(--serif)}
+.facts-strip small{display:block;font:300 13px/1.5 var(--sans);color:var(--soft);margin-top:4px}
+@media(max-width:760px){.facts-strip{grid-template-columns:1fr 1fr}.facts-strip div:nth-child(3){border-left:0;padding-left:0}.facts-strip div:nth-child(n+3){border-top:1px solid var(--line)}}
+h2{letter-spacing:-.015em}
+.head{border-bottom:1px solid var(--line);padding-bottom:18px}
+.band .head+.cards,.band .head+.grid{margin-top:30px}
+a:not(.btn):not(.chip):not(.ccard):not(.logo):not(.office):not(nav a){text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);transition:text-decoration-color .25s}
+a:not(.btn):not(.chip):not(.ccard):not(.logo):not(.office):not(nav a):hover{text-decoration-color:var(--blush-ink)}
+.btn{transition:background .25s,border-color .25s,color .25s}
+.btn.ghost:hover{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.btn.light:hover{background:var(--blush);border-color:var(--blush);color:var(--deep)}
+.ccard h3,.region h3,.person h3{transition:color .25s}.ccard:hover h3{color:var(--blush-ink)}

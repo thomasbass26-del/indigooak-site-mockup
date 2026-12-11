@@ -10,6 +10,7 @@ const regions = (await getCollection('regions')).sort((a, b) => a.data.order - b
 const offices = (await getCollection('offices')).sort((a, b) => a.data.order - b.data.order);
 const communities = await getCollection('communities');
 const withPhotos = communities.filter(c => c.data.photo).slice(0, 6);
+const agents = (await getCollection('people')).filter(p => p.data.group === 'advisors' || /Broker-in-Charge/.test(p.data.title)).length;
 const regionName = (id: string) => regions.find(r => r.id === id)?.data.name;
 const slides = [
   { img: '/media/charleston-broad-street.jpg', pos: 'center 38%', place: 'Charleston', note: 'Lowcountry · Broad Street' },
@@ -26,7 +27,7 @@ const slides = [
       {slides.map((sl, i) => <div class={`slide${i === 0 ? ' on' : ''}`} data-bg={i === 0 ? undefined : u(sl.img)} data-bgm={i === 0 ? undefined : u(sl.img.replace('.jpg', '-m.jpg'))} style={`${i === 0 ? `--bg:url(${u(sl.img)});--bgm:url(${u(sl.img.replace('.jpg', '-m.jpg'))});` : ''}background-position:${sl.pos}`}></div>)}
     </div>
     <div class="in">
-      <h1>Exceptional homes<br>across South Carolina</h1>
+      <h1 class="pair"><em>Exceptional homes</em><b>across South Carolina</b></h1>
       <p>IndigoOak Christie's International Real Estate. Charleston today, with Columbia opening in early 2027.</p>
     </div>
     <div class="caps" id="hero-cap" aria-live="polite"><b>{slides[0].place}</b><span>{slides[0].note}</span></div>
@@ -51,10 +52,22 @@ const slides = [
   <section class="band" style="padding-top:0">
     <div class="wrap">
       <div class="head"><div><span class="kicker">Featured properties</span><h2>Current IndigoOak listings will appear here</h2></div></div>
+      <p class="lead" style="max-width:62ch">Listings shown here follow the brokerage's own presentation standards: professional photography, high-resolution media rather than MLS copies, and, as a rule, homes at $500,000 and above.</p>
       <Need title="Needed: listing feed">Your MLS or IDX provider for live listings, or a hand-picked set of current listings with professional, high-resolution photography as the brand standards require. See <a href={u('/buy/')}>Buy</a> for the feed plan.</Need>
+      <Sources ids={['brand-presentation-standards']} />
     </div>
   </section>
 
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <dl class="facts-strip">
+        <div><dt>Offices</dt><dd>{offices.length}<small>Charleston open, Columbia early 2027</small></dd></div>
+        <div><dt>Regions</dt><dd>{regions.length}<small>Lowcountry, Midlands, Upstate, Grand Strand</small></dd></div>
+        <div><dt>Community pages</dt><dd>{communities.length}<small>each with a permanent address</small></dd></div>
+        <div><dt>Agents in Charleston</dt><dd>{agents}<small>as named on the current site</small></dd></div>
+      </dl>
+    </div>
+  </section>
   <section class="band indigo">
     <div class="wrap">
       <span class="kicker">Regions</span>
@@ -87,7 +100,7 @@ const slides = [
       <div>
         <span class="kicker">Our story</span>
         <h2>Two South Carolina firms, one Christie's affiliate</h2>
-        <p class="lead" style="margin-top:16px">IndigoOak Christie's International Real Estate was announced in January 2026 as a joint venture of The Litchfield Company of Pawleys Island and Blackstream International of Greenville. It is the first Christie's International Real Estate operation in Charleston.</p>
+        <p class="lead rule" style="margin-top:16px">IndigoOak Christie's International Real Estate was announced in January 2026 as a joint venture of The Litchfield Company of Pawleys Island and Blackstream International of Greenville. It is the first Christie's International Real Estate operation in Charleston.</p>
         <p>The firm is led by co-presidents Will Davis, CEO and president of The Litchfield Company and the Charleston broker-in-charge, and Michael Mumma, CEO of Blackstream International.</p>
         <Need title="Needed: approved company story">Mission statement, tagline and brand voice from the Brand Guidelines, so this section reads in IndigoOak's own words.</Need>
       </div>
