@@ -68,8 +68,8 @@ await journey('Reader: journal subscribe', 'Journal → open the latest article 
   const ext = await pg.getAttribute('a.btn[rel=noopener]', 'href'); if (!/indigooakrealestate\.com/.test(ext)) throw new Error('no link to the original');
   await pg.goto(U('/journal/')); await pg.fill('#journal-subscribe-email', 'test@example.com'); await pg.click('form.lead button'); await pg.waitForSelector('form.lead.sent .done', { state: 'visible' });
 });
-await journey('Visitor: home hero alternates Charleston and Columbia', 'Home → second slide shows Columbia caption', async () => {
-  await pg.goto(U('/')); await pg.click('#hero .dots button:nth-child(2)'); const t = await pg.textContent('#hero-cap'); if (!/Columbia/.test(t)) throw new Error('caption ' + t);
+await journey('Visitor: home hero opens on film, then alternates Charleston and Columbia', 'Home → video slide first, third dot shows Columbia caption', async () => {
+  await pg.goto(U('/')); const v = await pg.$('#hero .slide.on video'); if (!v) throw new Error('no video in the first slide'); await pg.click('#hero .dots button:nth-child(3)'); const t = await pg.textContent('#hero-cap'); if (!/Columbia/.test(t)) throw new Error('caption ' + t);
 });
 await journey('Visitor: wrong address gets the 404 page', 'Open a path that does not exist', async () => {
   const r = await pg.goto(U('/communities/nowhere/')); if (r.status() !== 404) throw new Error('status ' + r.status()); const h = await pg.textContent('h1'); if (!/not found/i.test(h)) throw new Error(h);

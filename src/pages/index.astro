@@ -13,6 +13,7 @@ const withPhotos = communities.filter(c => c.data.photo).slice(0, 6);
 const agents = (await getCollection('people')).filter(p => p.data.group === 'advisors' || /Broker-in-Charge/.test(p.data.title)).length;
 const regionName = (id: string) => regions.find(r => r.id === id)?.data.name;
 const slides = [
+  { video: '/media/hero.mp4', img: '/media/hero-poster.jpg', pos: 'center 45%', place: 'Pawleys Island', note: 'Grand Strand · Pawleys Island and Litchfield by the Sea' },
   { img: '/media/charleston-broad-street.jpg', pos: 'center 38%', place: 'Charleston', note: 'Lowcountry · Broad Street' },
   { img: '/media/columbia-state-house.jpg', pos: 'center 30%', place: 'Columbia', note: 'Midlands · The State House · office opening early 2027' },
   { img: '/media/charleston-waterfront-park.jpg', pos: 'center 55%', place: 'Charleston', note: 'Lowcountry · Waterfront Park' },
@@ -20,18 +21,17 @@ const slides = [
 ];
 ---
 <Base title="Exceptional homes across South Carolina" current="home">
-  <link slot="head" rel="preload" as="image" href={u(slides[0].img)} media="(min-width: 701px)" fetchpriority="high">
-  <link slot="head" rel="preload" as="image" href={u(slides[0].img.replace('.jpg', '-m.jpg'))} media="(max-width: 700px)" fetchpriority="high">
+  <link slot="head" rel="preload" as="image" href={u(slides[0].img)} fetchpriority="high">
   <section class="hero" id="hero">
     <div class="slides" aria-hidden="true">
-      {slides.map((sl, i) => <div class={`slide${i === 0 ? ' on' : ''}`} data-bg={i === 0 ? undefined : u(sl.img)} data-bgm={i === 0 ? undefined : u(sl.img.replace('.jpg', '-m.jpg'))} style={`${i === 0 ? `--bg:url(${u(sl.img)});--bgm:url(${u(sl.img.replace('.jpg', '-m.jpg'))});` : ''}background-position:${sl.pos}`}></div>)}
+      {slides.map((sl, i) => <div class={`slide${i === 0 ? ' on' : ''}${sl.video ? ' video' : ''}`} data-bg={i === 0 ? undefined : u(sl.img)} data-bgm={i === 0 ? undefined : u(sl.img.replace('.jpg', '-m.jpg'))} style={`${i === 0 ? `--bg:url(${u(sl.img)});--bgm:url(${u(sl.img.replace('.jpg', '-m.jpg'))});` : ''}background-position:${sl.pos}`}>{sl.video && <video autoplay muted playsinline preload="auto" poster={u(sl.img)} style={`object-position:${sl.pos}`}><source src={u(sl.video)} type="video/mp4"></video>}</div>)}
     </div>
     <div class="in">
       <h1 class="pair"><em>Exceptional homes</em><b>across South Carolina</b></h1>
       <p>IndigoOak Christie's International Real Estate. Charleston today, with Columbia opening in early 2027.</p>
     </div>
     <div class="caps" id="hero-cap" aria-live="polite"><b>{slides[0].place}</b><span>{slides[0].note}</span></div>
-    <div class="dots" role="group" aria-label="Hero photographs">{slides.map((sl, i) => <button type="button" data-go={i} aria-current={i === 0 ? 'true' : undefined} aria-label={sl.place}></button>)}</div>
+    <div class="dots" role="group" aria-label="Hero film and photographs">{slides.map((sl, i) => <button type="button" data-go={i} aria-current={i === 0 ? 'true' : undefined} aria-label={sl.place}></button>)}</div>
   </section>
   <Search />
 
@@ -134,12 +134,19 @@ const slides = [
     document.querySelectorAll('form[data-form]').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); f.classList.add('sent'); }));
     addEventListener('load', () => document.querySelectorAll('#hero .slide[data-bg]').forEach(el => { el.style.setProperty('--bg', `url(${el.dataset.bg})`); el.style.setProperty('--bgm', `url(${el.dataset.bgm})`); }));
     const els = [...document.querySelectorAll('#hero .slide')], dots = [...document.querySelectorAll('#hero .dots button')], cap = document.getElementById('hero-cap');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let i = 0, timer;
-    const show = n => { i = n; els.forEach((el, k) => el.classList.toggle('on', k === n)); dots.forEach((d, k) => k === n ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')); cap.innerHTML = `<b>${slides[n].place}</b><span>${slides[n].note}</span>`; };
+    const vid = n => els[n].querySelector('video');
+    const show = n => {
+      if (vid(i) && n !== i) vid(i).pause();
+      i = n; els.forEach((el, k) => el.classList.toggle('on', k === n)); dots.forEach((d, k) => k === n ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')); cap.innerHTML = `<b>${slides[n].place}</b><span>${slides[n].note}</span>`;
+      const v = vid(n); if (v && !reduced) { v.currentTime = 0; v.play().catch(() => {}); }
+    };
     const next = () => show((i + 1) % els.length);
-    const start = () => { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(next, 7000); };
+    const start = () => { clearInterval(timer); if (reduced) return; timer = vid(i) ? setTimeout(next, 22000) : setInterval(next, 7000); };
+    els.forEach(el => { const v = el.querySelector('video'); if (v) v.addEventListener('ended', () => { if (!reduced && !document.hidden) next(); start(); }); });
     dots.forEach(d => d.addEventListener('click', () => { show(+d.dataset.go); start(); }));
-    document.addEventListener('visibilitychange', () => document.hidden ? clearInterval(timer) : start());
+    document.addEventListener('visibilitychange', () => { if (document.hidden) { clearInterval(timer); if (vid(i)) vid(i).pause(); } else { if (vid(i)) vid(i).play().catch(() => {}); start(); } });
     start();
   </script>
 </Base>
