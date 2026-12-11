@@ -12,6 +12,16 @@
       "status": "pass"
     },
     {
+      "name": "Buyer: open a listing and return to the same search",
+      "steps": "Buy with filters → listing template → Back restores the filters → listing shows under Recently viewed",
+      "status": "pass"
+    },
+    {
+      "name": "Buyer: saved homes stay on this device",
+      "steps": "Listing → Save this home → Buy page lists it → unsave removes it",
+      "status": "pass"
+    },
+    {
       "name": "Buyer: every community page has a permanent URL that resolves",
       "steps": "Open each community link from the directory",
       "status": "pass"

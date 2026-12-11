@@ -18,12 +18,14 @@ const isCurrent = (href: string) => path.startsWith(u(href));
 <meta name="description" content={description}>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<slot name="head" />
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
 <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml">
 </head>
 <body style={`--photo:url(${u('/media/charleston-broad-street.jpg')})`}>
 <a class="skip" href="#main">Skip to content</a>
-<div class="mock"><b>Pre-launch build.</b> Outlined boxes mark content still needed from IndigoOak. Nothing on this site is invented; see the <a href={u('/verification/')} style="color:#fff">verification register</a>.</div>
+<aside class="mock" aria-label="Build status"><b>Pre-launch build.</b> Outlined boxes mark content still needed from IndigoOak. Nothing on this site is invented; see the <a href={u('/verification/')} style="color:#fff">verification register</a>.</aside>
 <header>
   <div class="bar">
     <a class="logo" href={u('/')} aria-label="IndigoOak Christie's International Real Estate, home"><img src={u('/media/logo.svg')} alt="IndigoOak | Christie's International Real Estate" width="290" height="45"></a>
@@ -40,19 +42,19 @@ const isCurrent = (href: string) => path.startsWith(u(href));
   <div class="wrap">
     <div class="cols">
       <div>
-        <a class="logo" href={u('/')}><img src={u('/media/logo.svg')} alt="" width="250" height="39"></a>
+        <a class="logo" href={u('/')} aria-label="IndigoOak Christie's International Real Estate, home"><img src={u('/media/logo.svg')} alt="" width="250" height="39"></a>
         <div class="need" style="margin-top:16px;max-width:38ch"><b>Needed</b>Legal line and trademark attribution exactly as the Advertising Standards require.</div>
       </div>
       {offices.map(o => (
         <div>
-          <h4>{o.data.name}</h4>
+          <h2>{o.data.name}</h2>
           {o.data.address ? o.data.address.map(l => <span style="display:block">{l}</span>) : <span>{o.data.statusLabel}</span>}
           {o.data.phone && <a href={`tel:${o.data.phone.replace(/[^0-9]/g, '')}`}>{o.data.phone}</a>}
           {o.data.email && <a href={`mailto:${o.data.email}`}>{o.data.email}</a>}
         </div>
       ))}
       <div>
-        <h4>Explore</h4>
+        <h2>Explore</h2>
         {nav.map(n => <a href={u(n.href)}>{n.label}</a>)}
         <a href={u('/relocation/')}>Relocation</a>
         <a href={u('/verification/')}>Verification register</a>

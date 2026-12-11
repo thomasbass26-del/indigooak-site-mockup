@@ -14,7 +14,7 @@ const offices = (await getCollection('offices')).sort((a, b) => a.data.order - b
         {offices.map(o => (
           <a class="office" href={u(`/offices/${o.id}/`)}>
             {o.data.photo ? <div class="pic" style={`background:url(${u(o.data.photo)}) 70% 30%/cover`}></div> : <div class="pic" style="background:linear-gradient(160deg,#53576f,#2b2d40)"></div>}
-            <div class="txt"><span class={`tag${o.data.status === 'opening' ? ' soon' : ''}`}>{o.data.statusLabel}</span><h3 style="font-size:38px">{o.data.name}</h3><p>{o.data.address ? o.data.address.join(', ') : 'Address to come'}</p><span class="more">Office page</span></div>
+            <div class="txt"><span class={`tag${o.data.status === 'opening' ? ' soon' : ''}`}>{o.data.statusLabel}</span><h2 style="font-size:38px;margin:0">{o.data.name}</h2><p>{o.data.address ? o.data.address.join(', ') : 'Address to come'}</p><span class="more">Office page</span></div>
           </a>
         ))}
       </div>

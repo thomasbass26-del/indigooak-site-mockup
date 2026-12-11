@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import Need from '../../components/Need.astro';
+import Sources from '../../components/Sources.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import { u } from '../../lib/site';
+import mls from '../../data/mls.json';
+const feed = mls.feeds.find(f => f.id === 'ctmls')!;
+const facts = ['Price', 'Bedrooms', 'Bathrooms', 'Square feet', 'Lot size', 'Year built', 'Property type', 'MLS number', 'Listing office'];
+---
+<Base title="Listing page template">
+  <section class="band" style="padding-top:28px">
+    <div class="wrap">
+      <p class="crumbs"><a id="back" href={u('/buy/')}>← Back to results</a></p>
+      <div class="listing">
+        <div class="gallery" aria-label="Photographs" role="group">
+          <div class="ph main"><span>Photographs from the feed</span>Every image, caption and the order they appear in come from the MLS listing.</div>
+          <div class="ph"></div><div class="ph"></div>
+        </div>
+        <aside class="info sticky">
+          <span class="kicker">Listing template</span>
+          <h1 style="font-size:clamp(30px,4vw,44px);margin:0">Address from the feed</h1>
+          <p class="note" style="margin:6px 0 18px">Community, city and ZIP from the feed. The community name links to its page.</p>
+          <dl class="facts">{facts.map(f => <><dt>{f}</dt><dd>From feed</dd></>)}</dl>
+          <div class="actions">
+            <button type="button" class="btn ghost" id="save" aria-pressed="false">Save this home</button>
+            <a class="btn" href="#inquire">Ask about this home</a>
+          </div>
+          <p class="note" style="margin-top:16px">{feed.attribution}</p>
+        </aside>
+      </div>
+
+      <div class="split" style="margin-top:48px">
+        <div>
+          <h2>About this home</h2>
+          <p class="lead" style="margin-top:8px">The listing agent's description, as the MLS provides it, shown in full.</p>
+          <h3 style="margin-top:28px">Where it sits</h3>
+          <p>A map of the address, with the community page one tap away, and the office that serves it named beneath.</p>
+          <Need title="Decisions for the listing page" style="margin-top:24px" items={[
+            'Which feed fields the vendor exposes (photos, open houses, virtual tours, school data)',
+            'Whether each listing shows the listing agent, the IndigoOak agent, or both',
+            'The exact attribution and disclaimer text each MLS requires beside its listings',
+          ]} />
+        </div>
+        <div class="info" id="inquire"><LeadForm context="listing" title="Ask about this home" fields={['name','email','phone','message']} button="Send" done="Thank you. On the live site this reaches the agent assigned to the listing's community; routing is an open decision." hidden={{ listing: 'template' }} /></div>
+      </div>
+
+      <h2 style="margin-top:56px">How the listing page behaves</h2>
+      <ul class="plain" style="max-width:70ch">
+        <li><b>Returns you to your search.</b> "Back to results" restores the exact search you came from, filters included, so the page you were on is the page you get back.</li>
+        <li><b>Remembers on this device.</b> Homes you open and homes you save are kept in this browser only, with no account, and appear on the Buy page. Nothing is sent anywhere.</li>
+        <li><b>One permanent address per listing.</b> Each listing gets a stable URL built from its MLS number, so a shared link keeps working while the listing is active.</li>
+      </ul>
+      <Sources ids={['mls-feeds']} />
+    </div>
+  </section>
+  <script>
+    import { u } from '../../lib/site';
+    const last = sessionStorage.getItem('io:lastSearch');
+    const back = document.getElementById('back') as HTMLAnchorElement;
+    if (last) { back.href = u('/buy/') + last; back.textContent = '← Back to your search'; }
+    const me = { id: 'template', title: 'Listing template', url: location.pathname, at: Date.now() };
+    const read = (k: string) => { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch { return []; } };
+    const write = (k: string, v: unknown) => localStorage.setItem(k, JSON.stringify(v));
+    write('io:recent', [me, ...read('io:recent').filter((r: any) => r.id !== me.id)].slice(0, 8));
+    const save = document.getElementById('save')!;
+    const paint = () => { const on = read('io:saved').some((r: any) => r.id === me.id); save.setAttribute('aria-pressed', String(on)); save.textContent = on ? 'Saved on this device' : 'Save this home'; };
+    save.addEventListener('click', () => { const s = read('io:saved'); write('io:saved', s.some((r: any) => r.id === me.id) ? s.filter((r: any) => r.id !== me.id) : [me, ...s]); paint(); });
+    paint();
+  </script>
+</Base>

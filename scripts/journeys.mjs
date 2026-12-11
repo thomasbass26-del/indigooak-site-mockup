@@ -22,6 +22,16 @@ await journey('Buyer: find a community without knowing the office', 'Communities
   await pg.click('a.ccard[href$="/pawleys-island/"]'); await pg.waitForURL(/pawleys-island\/$/); const h = await pg.textContent('h1'); if (h.trim() !== 'Pawleys Island') throw new Error('wrong page ' + h);
   await pg.fill('input[name=name]', 'Test'); await pg.fill('input[name=email]', 'test@example.com'); await pg.click('form.lead button'); await pg.waitForSelector('form.lead.sent .done', { state: 'visible' });
 });
+await journey('Buyer: open a listing and return to the same search', 'Buy with filters → listing template → Back restores the filters → listing shows under Recently viewed', async () => {
+  await pg.goto(U('/buy/?region=lowcountry&min=1000000')); await pg.click('#results a[href$="/buy/listing/"]'); await pg.waitForURL(/\/buy\/listing\/$/);
+  const back = await pg.getAttribute('#back', 'href'); if (!/region=lowcountry&min=1000000/.test(back)) throw new Error('back link lost filters: ' + back);
+  await pg.click('#back'); await pg.waitForURL(/region=lowcountry&min=1000000/); const rec = await pg.textContent('#recent'); if (!/Listing template/.test(rec)) throw new Error('not in recently viewed');
+});
+await journey('Buyer: saved homes stay on this device', 'Listing → Save this home → Buy page lists it → unsave removes it', async () => {
+  await pg.goto(U('/buy/listing/')); await pg.click('#save'); if ((await pg.getAttribute('#save', 'aria-pressed')) !== 'true') throw new Error('save did not stick');
+  await pg.goto(U('/buy/')); if (await pg.isHidden('#saved-wrap')) throw new Error('saved list hidden'); const t = await pg.textContent('#saved'); if (!/Listing template/.test(t)) throw new Error('saved home missing');
+  await pg.goto(U('/buy/listing/')); await pg.click('#save'); await pg.goto(U('/buy/')); if (await pg.isVisible('#saved-wrap')) throw new Error('unsave failed');
+});
 await journey('Buyer: every community page has a permanent URL that resolves', 'Open each community link from the directory', async () => {
   await pg.goto(U('/communities/')); const links = await pg.$$eval('ul.list a', as => as.map(a => a.getAttribute('href'))); if (links.length < 30) throw new Error('only ' + links.length + ' links');
   for (const l of links) { const r = await pg.goto('http://localhost:' + port + l); if (r.status() !== 200) throw new Error(l + ' → ' + r.status()); }

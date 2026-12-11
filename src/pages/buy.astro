@@ -21,7 +21,11 @@ const regions = (await getCollection('regions')).sort((a, b) => a.data.order - b
       <div class="chips" style="margin-bottom:20px" aria-label="Quick filters">
         <a class="chip" href="?min=1000000">$1M and up</a><a class="chip" href="?min=2500000">$2.5M and up</a><a class="chip" href="?region=lowcountry&beds=4">Lowcountry, 4+ beds</a><a class="chip" href="?region=midlands">Midlands</a>
       </div>
-      <div id="results" class="grid"><div class="empty">Listings appear here once a feed is connected.</div></div>
+      <div id="results" class="grid"><div class="empty">Listings appear here once a feed is connected. <a href={u('/buy/listing/')}>See the listing page template</a>.</div></div>
+      <div id="mine" class="mine" hidden>
+        <div id="saved-wrap" hidden><h3>Saved on this device</h3><ul class="list" id="saved"></ul></div>
+        <div id="recent-wrap" hidden><h3>Recently viewed</h3><ul class="list" id="recent"></ul></div>
+      </div>
       <div class="split" style="margin-top:40px">
         <div><h3>Save this search</h3><p class="lead" style="margin-top:8px">Get an email when a home that matches these filters comes to market. The filters travel with the link, so the saved search is exactly what you see here.</p></div>
         <div class="info"><LeadForm context="saved-search" fields={['name','email']} button="Save and notify me" done="Saved. On the live site this creates an alert in the IDX provider and a lead in the CRM, which is an open decision." hidden={{ search: 'filled-by-script' }} compact /></div>
@@ -48,6 +52,11 @@ const regions = (await getCollection('regions')).sort((a, b) => a.data.order - b
     if (q.get('beds')) parts.push(q.get('beds') + '+ bedrooms');
     document.getElementById('results-sub')!.textContent = 'Homes in ' + parts.join(', ') + '. This search will run against the feeds below once they are connected.';
     const hs = document.querySelector('input[name=search]') as HTMLInputElement | null; if (hs) hs.value = location.search || '?region=all';
+    sessionStorage.setItem('io:lastSearch', location.search);
+    const read = (k: string) => { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch { return []; } };
+    const fill = (k: string, id: string) => { const rows = read(k); const wrap = document.getElementById(id + '-wrap')!; if (!rows.length) return; wrap.hidden = false; document.getElementById('mine')!.hidden = false;
+      document.getElementById(id)!.innerHTML = rows.map((r: any) => `<li><a href="${r.url}"><span>${r.title}</span><small>${new Date(r.at).toLocaleDateString()}</small></a></li>`).join(''); };
+    fill('io:saved', 'saved'); fill('io:recent', 'recent');
     document.querySelectorAll('.chips .chip').forEach(a => { if ((a as HTMLAnchorElement).getAttribute('href') === location.search) a.setAttribute('aria-pressed', 'true'); });
   </script>
 </Base>

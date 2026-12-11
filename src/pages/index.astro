@@ -19,16 +19,18 @@ const slides = [
 ];
 ---
 <Base title="Exceptional homes across South Carolina" current="home">
+  <link slot="head" rel="preload" as="image" href={u(slides[0].img)} media="(min-width: 701px)" fetchpriority="high">
+  <link slot="head" rel="preload" as="image" href={u(slides[0].img.replace('.jpg', '-m.jpg'))} media="(max-width: 700px)" fetchpriority="high">
   <section class="hero" id="hero">
     <div class="slides" aria-hidden="true">
-      {slides.map((sl, i) => <div class={`slide${i === 0 ? ' on' : ''}`} style={`background-image:url(${u(sl.img)});background-position:${sl.pos}`}></div>)}
+      {slides.map((sl, i) => <div class={`slide${i === 0 ? ' on' : ''}`} data-bg={i === 0 ? undefined : u(sl.img)} data-bgm={i === 0 ? undefined : u(sl.img.replace('.jpg', '-m.jpg'))} style={`${i === 0 ? `--bg:url(${u(sl.img)});--bgm:url(${u(sl.img.replace('.jpg', '-m.jpg'))});` : ''}background-position:${sl.pos}`}></div>)}
     </div>
     <div class="in">
       <h1>Exceptional homes<br>across South Carolina</h1>
       <p>IndigoOak Christie's International Real Estate. Charleston today, with Columbia opening in early 2027.</p>
     </div>
     <div class="caps" id="hero-cap" aria-live="polite"><b>{slides[0].place}</b><span>{slides[0].note}</span></div>
-    <div class="dots" role="tablist" aria-label="Hero photographs">{slides.map((sl, i) => <button type="button" data-go={i} aria-current={i === 0 ? 'true' : undefined} aria-label={sl.place}></button>)}</div>
+    <div class="dots" role="group" aria-label="Hero photographs">{slides.map((sl, i) => <button type="button" data-go={i} aria-current={i === 0 ? 'true' : undefined} aria-label={sl.place}></button>)}</div>
   </section>
   <Search />
 
@@ -61,7 +63,7 @@ const slides = [
       <div class="regions">
         {regions.map(r => (
           <div class="region">
-            {r.data.photo ? <a href={u(`/communities/${r.id}/`)}><img src={u(r.data.photo)} alt={r.data.photoAlt} loading="lazy"></a> : <div style="aspect-ratio:16/9;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:13px;color:#dfe1ea;text-align:center;padding:16px">Photography needed</div>}
+            {r.data.photo ? <a href={u(`/communities/${r.id}/`)}><img src={u(r.data.photo)} alt={r.data.photoAlt} loading="lazy"></a> : <div class="noimg">Photography needed</div>}
             <h3><a href={u(`/communities/${r.id}/`)} style="text-decoration:none">{r.data.name}</a></h3>
             <p>{r.data.summary}</p>
             <ul><li>{r.data.servedBy}</li></ul>
@@ -117,6 +119,7 @@ const slides = [
   </section>
   <script define:vars={{ slides }}>
     document.querySelectorAll('form[data-form]').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); f.classList.add('sent'); }));
+    addEventListener('load', () => document.querySelectorAll('#hero .slide[data-bg]').forEach(el => { el.style.setProperty('--bg', `url(${el.dataset.bg})`); el.style.setProperty('--bgm', `url(${el.dataset.bgm})`); }));
     const els = [...document.querySelectorAll('#hero .slide')], dots = [...document.querySelectorAll('#hero .dots button')], cap = document.getElementById('hero-cap');
     let i = 0, timer;
     const show = n => { i = n; els.forEach((el, k) => el.classList.toggle('on', k === n)); dots.forEach((d, k) => k === n ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')); cap.innerHTML = `<b>${slides[n].place}</b><span>${slides[n].note}</span>`; };
