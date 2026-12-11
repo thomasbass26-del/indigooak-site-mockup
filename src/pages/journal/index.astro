@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Need from '../../components/Need.astro';
+import LeadForm from '../../components/LeadForm.astro';
 import { getCollection } from 'astro:content';
 const posts = (await getCollection('journal')).filter(p => p.data.status === 'published').sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
@@ -11,6 +12,7 @@ const posts = (await getCollection('journal')).filter(p => p.data.status === 'pu
       <h1 style="font-size:clamp(36px,5vw,60px)">Notes from the offices</h1>
       <p class="lead" style="margin-top:14px;max-width:60ch">Market notes, community guides and news from IndigoOak, written by the people in each office and published through the site's editor.</p>
       {posts.length === 0 ? <div class="empty" style="margin-top:30px">No articles yet. The first ones are written and published by IndigoOak staff; nothing here is generated.</div> : <ul class="list">{posts.map(p => <li><a href="#"><span>{p.data.title}</span><small>{p.data.date.toLocaleDateString('en-US', { dateStyle: 'medium' })}</small></a></li>)}</ul>}
+      <div class="split" style="margin-top:40px"><div><h3>Hear when something is published</h3><p class="lead" style="margin-top:8px">A short note from IndigoOak when a new article goes up. No more than that.</p></div><div class="info"><LeadForm context="journal-subscribe" fields={['email']} button="Subscribe" done="Thank you. On the live site this adds you to the journal list in the email tool, which is an open decision." compact /></div></div>
       <Need title="Needed: journal plan" style="margin-top:30px" items={['Who writes and approves articles', 'The first three topics', 'Whether the existing "New & Noteworthy" page on the current site carries over']} />
     </div>
   </section>

@@ -1,0 +1,26 @@
+---
+// One form for every lead capture point. `context` names the page, office or community;
+// `fields` picks which inputs appear. Submission is stubbed until the form service and
+// routing rules are decided (verification register: inquiry routing).
+interface Props { context: string; title?: string; button?: string; fields?: string[]; done?: string; hidden?: Record<string, string>; compact?: boolean }
+const { context, title, button = 'Send', fields = ['name', 'email', 'message'], done = 'Thank you. On the live site this reaches the right office.', hidden = {}, compact } = Astro.props;
+const id = context.replace(/[^a-z0-9]+/gi, '-');
+---
+<form data-form class="lead" style={compact ? 'display:grid;gap:12px' : 'display:grid;gap:14px'}>
+  {title && <h3>{title}</h3>}
+  {fields.includes('name') && <div><label for={`${id}-name`}>Name</label><input id={`${id}-name`} name="name" autocomplete="name" required></div>}
+  {fields.includes('email') && <div><label for={`${id}-email`}>Email</label><input id={`${id}-email`} name="email" type="email" autocomplete="email" required></div>}
+  {fields.includes('phone') && <div><label for={`${id}-phone`}>Phone</label><input id={`${id}-phone`} name="phone" type="tel" autocomplete="tel"></div>}
+  {fields.includes('address') && <div><label for={`${id}-addr`}>Property address</label><input id={`${id}-addr`} name="address" autocomplete="street-address"></div>}
+  {fields.includes('timing') && <div><label for={`${id}-when`}>Timing</label><select id={`${id}-when`} name="timing"><option>Within 3 months</option><option>3 to 12 months</option><option>Just exploring</option></select></div>}
+  {fields.includes('moving-from') && <div><label for={`${id}-from`}>Moving from</label><input id={`${id}-from`} name="from" placeholder="City or state"></div>}
+  {fields.includes('area') && <div><label for={`${id}-area`}>Area of interest</label><select id={`${id}-area`} name="area"><option>Charleston and the Lowcountry</option><option>Columbia and the Midlands</option><option>Grand Strand</option><option>Upstate</option><option>Not sure yet</option></select></div>}
+  {fields.includes('message') && <div><label for={`${id}-msg`}>{fields.includes('address') ? 'Anything we should know' : 'How can we help?'}</label><textarea id={`${id}-msg`} name="message" rows="3"></textarea></div>}
+  <input type="hidden" name="context" value={context}>
+  {Object.entries(hidden).map(([k, v]) => <input type="hidden" name={k} value={v}>)}
+  <button class="btn" type="submit">{button}</button>
+  <div class="done" role="status">{done}</div>
+</form>
+<script>
+  document.querySelectorAll('form.lead').forEach(f => { if ((f as any).__wired) return; (f as any).__wired = true; f.addEventListener('submit', e => { e.preventDefault(); f.classList.add('sent'); }); });
+</script>

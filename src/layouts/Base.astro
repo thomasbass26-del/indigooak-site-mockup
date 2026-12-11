@@ -22,6 +22,7 @@ const isCurrent = (href: string) => path.startsWith(u(href));
 <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml">
 </head>
 <body style={`--photo:url(${u('/media/charleston-broad-street.jpg')})`}>
+<a class="skip" href="#main">Skip to content</a>
 <div class="mock"><b>Pre-launch build.</b> Outlined boxes mark content still needed from IndigoOak. Nothing on this site is invented; see the <a href={u('/verification/')} style="color:#fff">verification register</a>.</div>
 <header>
   <div class="bar">
@@ -32,7 +33,7 @@ const isCurrent = (href: string) => path.startsWith(u(href));
     </nav>
   </div>
 </header>
-<main>
+<main id="main">
   <slot />
 </main>
 <footer class="band">
@@ -53,7 +54,9 @@ const isCurrent = (href: string) => path.startsWith(u(href));
       <div>
         <h4>Explore</h4>
         {nav.map(n => <a href={u(n.href)}>{n.label}</a>)}
+        <a href={u('/relocation/')}>Relocation</a>
         <a href={u('/verification/')}>Verification register</a>
+        <a href={u('/handoff/')}>Launch handoff</a>
         <a href={u('/mockup/')}>First mockup</a>
       </div>
     </div>

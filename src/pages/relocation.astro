@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Need from '../components/Need.astro';
+import LeadForm from '../components/LeadForm.astro';
+import Sources from '../components/Sources.astro';
+import { u } from '../lib/site';
+import { getCollection } from 'astro:content';
+const regions = (await getCollection('regions')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Relocating to South Carolina">
+  <section class="phero" style="min-height:360px">
+    <div class="pic" style={`background:url(${u('/media/litchfield-beach.jpg')}) center 40%/cover`}></div>
+    <div class="in"><h1>Relocation</h1><p>Moving to South Carolina from somewhere else. One conversation, then the right advisor in the right office.</p></div>
+  </section>
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <h2>Where to start</h2>
+        <p class="lead" style="margin-top:16px">Tell us where you are coming from and what you are looking for, and an advisor who lives there answers with the questions worth asking before a visit.</p>
+        <div class="cards" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+          {regions.map(r => <a class="ccard" href={u(`/communities/${r.id}/`)}>{r.data.photo ? <div class="art"><img src={u(r.data.photo)} alt={r.data.photoAlt ?? ''} loading="lazy"></div> : <div class="art blank">Photography needed</div>}<h3>{r.data.name}</h3><p>{r.data.summary}</p></a>)}
+        </div>
+        <Need title="Needed: relocation copy" style="margin-top:30px" items={['What the current site\'s Relocation page says, if any of it carries over', 'Whether a relocation guide (schools, taxes, coast vs lake vs city) is something IndigoOak wants to publish', 'Who handles relocation inquiries']} />
+        <Sources ids={['charleston-communities']} />
+      </div>
+      <div class="info">
+        <LeadForm context="relocation" title="Relocation concierge" fields={['name','email','phone','moving-from','area','timing','message']} button="Start the conversation" done="Thank you. On the live site this reaches the office for the area you chose; routing is an open decision." />
+      </div>
+    </div>
+  </section>
+</Base>

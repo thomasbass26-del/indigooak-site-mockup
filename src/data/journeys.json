@@ -1,0 +1,65 @@
+{
+  "checked": "2026-12-11",
+  "results": [
+    {
+      "name": "Buyer: search from the home page with filters in the URL",
+      "steps": "Home → choose Lowcountry and $1M+ → Search → Buy page reads the filters → save the search",
+      "status": "pass"
+    },
+    {
+      "name": "Buyer: find a community without knowing the office",
+      "steps": "Communities → Grand Strand hub → Pawleys Island → ask about it",
+      "status": "pass"
+    },
+    {
+      "name": "Buyer: every community page has a permanent URL that resolves",
+      "steps": "Open each community link from the directory",
+      "status": "pass"
+    },
+    {
+      "name": "Seller: request a home valuation",
+      "steps": "Sell → fill the valuation form → confirmation",
+      "status": "pass"
+    },
+    {
+      "name": "Relocating buyer: concierge request",
+      "steps": "Relocation → choose an area → send",
+      "status": "pass"
+    },
+    {
+      "name": "Visitor: office page and contact form",
+      "steps": "Offices → Charleston → details shown → contact form",
+      "status": "pass"
+    },
+    {
+      "name": "Reader: journal subscribe",
+      "steps": "Journal → email → subscribe",
+      "status": "pass"
+    },
+    {
+      "name": "Visitor: home hero alternates Charleston and Columbia",
+      "steps": "Home → second slide shows Columbia caption",
+      "status": "pass"
+    },
+    {
+      "name": "Visitor: wrong address gets the 404 page",
+      "steps": "Open a path that does not exist",
+      "status": "pass"
+    },
+    {
+      "name": "Phone: search from the home page",
+      "steps": "Phone width → search card usable → Buy page",
+      "status": "pass"
+    },
+    {
+      "name": "Phone: every nav item reachable",
+      "steps": "Phone width → nav scrolls → each link opens",
+      "status": "pass"
+    },
+    {
+      "name": "Site: no broken images, scripts or styles",
+      "steps": "Every page type loaded; every request answered",
+      "status": "pass"
+    }
+  ]
+}

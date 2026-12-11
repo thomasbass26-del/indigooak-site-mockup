@@ -3,6 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import Feed from '../../../components/Feed.astro';
 import Need from '../../../components/Need.astro';
 import Sources from '../../../components/Sources.astro';
+import LeadForm from '../../../components/LeadForm.astro';
 import { u } from '../../../lib/site';
 import { getCollection, getEntry, render } from 'astro:content';
 export async function getStaticPaths() {
@@ -36,21 +37,10 @@ const servedBy = office ? `IndigoOak, ${office.data.name}` : region?.data.served
           <a class="btn" href={u(`/buy/?region=${c.data.region}`)}>Search the {region?.data.name}</a>
         </div>
         <div class="info" style="margin-top:20px">
-          <h3>Ask about {c.data.name}</h3>
-          <form data-form style="display:grid;gap:14px">
-            <div><label for="q-name">Name</label><input id="q-name" name="name" autocomplete="name" required></div>
-            <div><label for="q-email">Email</label><input id="q-email" name="email" type="email" autocomplete="email" required></div>
-            <div><label for="q-msg">What can we help with?</label><textarea id="q-msg" name="message" rows="3"></textarea></div>
-            <input type="hidden" name="context" value={`community:${c.id}`}>
-            <button class="btn" type="submit">Send</button>
-            <div class="done" role="status">Thank you. On the live site this reaches {servedBy}.</div>
-          </form>
+          <LeadForm context={`community:${c.id}`} title={`Ask about ${c.data.name}`} fields={['name','email','message']} done={`Thank you. On the live site this reaches ${servedBy}.`} />
         </div>
         {c.data.photoCredit && <p class="note" style="margin-top:14px">{c.data.photoCredit}</p>}
       </div>
     </div>
   </section>
-  <script>
-    document.querySelectorAll('form[data-form]').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); f.classList.add('sent'); }));
-  </script>
 </Base>

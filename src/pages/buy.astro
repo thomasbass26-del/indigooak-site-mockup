@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Search from '../components/Search.astro';
 import Need from '../components/Need.astro';
 import Sources from '../components/Sources.astro';
+import LeadForm from '../components/LeadForm.astro';
 import { u } from '../lib/site';
 import mls from '../data/mls.json';
 import { getCollection } from 'astro:content';
@@ -17,7 +18,14 @@ const regions = (await getCollection('regions')).sort((a, b) => a.data.order - b
   <section class="band">
     <div class="wrap">
       <div class="head"><div><h2 id="results-title">Search results</h2><p class="lead" id="results-sub" style="margin:10px 0 0">Reading your filters…</p></div></div>
+      <div class="chips" style="margin-bottom:20px" aria-label="Quick filters">
+        <a class="chip" href="?min=1000000">$1M and up</a><a class="chip" href="?min=2500000">$2.5M and up</a><a class="chip" href="?region=lowcountry&beds=4">Lowcountry, 4+ beds</a><a class="chip" href="?region=midlands">Midlands</a>
+      </div>
       <div id="results" class="grid"><div class="empty">Listings appear here once a feed is connected.</div></div>
+      <div class="split" style="margin-top:40px">
+        <div><h3>Save this search</h3><p class="lead" style="margin-top:8px">Get an email when a home that matches these filters comes to market. The filters travel with the link, so the saved search is exactly what you see here.</p></div>
+        <div class="info"><LeadForm context="saved-search" fields={['name','email']} button="Save and notify me" done="Saved. On the live site this creates an alert in the IDX provider and a lead in the CRM, which is an open decision." hidden={{ search: 'filled-by-script' }} compact /></div>
+      </div>
       <h3 style="margin-top:48px">Feeds behind this search</h3>
       <p class="lead">Charleston now, Columbia when that office opens. Results are labelled by feed with each MLS's required attribution. Grand Strand and Upstate pages point to the partner firm that serves them instead of a feed.</p>
       <div class="grid" style="margin-top:20px">
@@ -29,6 +37,7 @@ const regions = (await getCollection('regions')).sort((a, b) => a.data.order - b
         'Each MLS\'s data fee and display rules',
       ]} />
       <Sources ids={['mls-feeds']} />
+      <p style="margin-top:24px">Moving from out of state? The <a href={u('/relocation/')}>relocation concierge</a> starts with one conversation.</p>
     </div>
   </section>
   <script>
@@ -38,5 +47,7 @@ const regions = (await getCollection('regions')).sort((a, b) => a.data.order - b
     if (q.get('min')) parts.push('from $' + Number(q.get('min')).toLocaleString());
     if (q.get('beds')) parts.push(q.get('beds') + '+ bedrooms');
     document.getElementById('results-sub')!.textContent = 'Homes in ' + parts.join(', ') + '. This search will run against the feeds below once they are connected.';
+    const hs = document.querySelector('input[name=search]') as HTMLInputElement | null; if (hs) hs.value = location.search || '?region=all';
+    document.querySelectorAll('.chips .chip').forEach(a => { if ((a as HTMLAnchorElement).getAttribute('href') === location.search) a.setAttribute('aria-pressed', 'true'); });
   </script>
 </Base>

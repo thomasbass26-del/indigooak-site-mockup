@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { u } from '../lib/site';
+import journeys from '../data/journeys.json';
+import mls from '../data/mls.json';
+const offices = (await getCollection('offices')).sort((a, b) => a.data.order - b.data.order);
+const communities = await getCollection('communities');
+const sources = await getCollection('sources');
+const unconfirmed = sources.filter(s => s.data.status !== 'verified');
+const drafts = communities.filter(c => c.data.status === 'draft').length;
+const passed = journeys.results.filter(r => r.status === 'pass').length;
+const feeds = mls.feeds.filter(f => f.status !== 'partner');
+---
+<Base title="Launch handoff">
+  <section class="band">
+    <div class="wrap">
+      <span class="kicker">Launch handoff</span>
+      <h1 style="font-size:clamp(36px,5vw,60px)">What is built, what is checked, and what is still needed</h1>
+      <p class="lead" style="margin-top:14px;max-width:62ch">This page is for the people who will take the site over. It is generated from the site's own content, so it stays current with every build.</p>
+
+      <h2 style="margin-top:48px">Visitor journeys</h2>
+      <p class="note">Run against the built site in a real browser on {journeys.checked}. {passed} of {journeys.results.length} pass. Re-run with <code>npm run journeys</code>.</p>
+      <table class="register">
+        <thead><tr><th>Journey</th><th>Steps</th><th>Result</th></tr></thead>
+        <tbody>
+          {journeys.results.map(r => <tr>
+            <td>{r.name}</td>
+            <td>{r.steps}{r.note && <div class="note" style="margin-top:4px">{r.note}</div>}</td>
+            <td class={r.status === 'pass' ? 'ok' : 'nc'} style="white-space:nowrap">{r.status === 'pass' ? 'Pass' : 'Fail'}</td>
+          </tr>)}
+        </tbody>
+      </table>
+
+      <h2 style="margin-top:48px">Listing feeds</h2>
+      <table class="register">
+        <thead><tr><th>Feed</th><th>When</th><th>Status</th></tr></thead>
+        <tbody>
+          {feeds.map(f => <tr><td>{f.name}</td><td>{f.when}</td><td class="nc">{f.status === 'planned' ? 'Planned' : 'Not connected'}</td></tr>)}
+        </tbody>
+      </table>
+      <p class="note">Partner markets (Grand Strand, Upstate) carry no IndigoOak feed. Their pages point to the partner firm.</p>
+
+      <h2 style="margin-top:48px">Facts still waiting on confirmation</h2>
+      <table class="register">
+        <thead><tr><th>Claim</th><th>What is needed</th></tr></thead>
+        <tbody>
+          {unconfirmed.map(s => <tr><td>{s.data.claim}</td><td>{s.data.note || 'Confirmation from IndigoOak'}</td></tr>)}
+        </tbody>
+      </table>
+      <p class="note">The full list, including verified items, is on the <a href={u('/verification/')}>verification register</a>.</p>
+
+      <h2 style="margin-top:48px">Content still needed, by office</h2>
+      <div class="cards">
+        {offices.map(o => <div class="ccard" style="padding:22px">
+          <h3 style="margin:0 0 8px">{o.data.name}</h3>
+          <ul class="plain">{o.data.needs.map(n => <li>{n}</li>)}</ul>
+        </div>)}
+      </div>
+      <p class="note" style="margin-top:12px">{drafts} of {communities.length} community pages are drafts awaiting photography, a local description and a named agent.</p>
+
+      <h2 style="margin-top:48px">Lead capture</h2>
+      <p>Every form on the site (saved search, listing inquiry, home valuation, relocation concierge, journal subscribe, office contact) carries a hidden <code>context</code> field naming where it came from. The forms currently confirm on the page only; no message is sent anywhere. Before launch, point them at a form service or the brokerage's CRM and decide who receives each context.</p>
+
+      <h2 style="margin-top:48px">Editing and publishing</h2>
+      <ul class="plain" style="max-width:70ch">
+        <li>Content lives in plain files under <code>src/content</code>: one file per community, office, region, journal post and register entry.</li>
+        <li>Staff can edit through the CMS at <a href={u('/admin/')}>/admin/</a> once a sign-in gateway is connected. Edits go to a draft queue and publish only when approved.</li>
+        <li>Every change pushed to the main branch rebuilds and republishes the site automatically. A build takes about a minute.</li>
+        <li>All pages are marked noindex while this remains a mockup.</li>
+      </ul>
+    </div>
+  </section>
+</Base>

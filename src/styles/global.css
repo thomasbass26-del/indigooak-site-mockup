@@ -230,3 +230,11 @@ footer .cols{grid-template-columns:minmax(0,1fr)}
 .hero .dots button[aria-current=true]{background:var(--blush)}
 @media(prefers-reduced-motion:reduce){.hero .slide{transition:none;animation:none!important;transform:none}}
 @media(max-width:600px){.hero .caps{bottom:140px}.hero .caps b{font-size:18px}.hero .dots{bottom:124px}}
+
+.skip{position:absolute;left:-999px;top:8px;z-index:50;background:var(--blush);color:var(--deep);padding:10px 14px}.skip:focus{left:8px}
+.chip[aria-pressed=true]{background:var(--indigo);border-color:var(--indigo);color:#fff}
+a.chip{text-decoration:none;display:inline-flex;align-items:center}
+.lead h3{margin-bottom:4px}
+@media(max-width:600px){.search{grid-template-columns:1fr 1fr}.search>div:first-child,.search>button{grid-column:1/-1}}
+
+.plain{margin:12px 0 0;padding-left:20px;line-height:1.6}.plain li{margin:0 0 8px}.plain code,.note code{font-size:.9em}

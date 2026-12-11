@@ -1,0 +1,62 @@
+// Runs the visitor journeys against a built site (dist/) and writes src/data/journeys.json.
+// Usage: npm run build && node scripts/journeys.mjs
+import { createRequire } from 'node:module';
+const req = createRequire(import.meta.url);
+const { chromium } = (() => { try { return req('playwright'); } catch { return req('/opt/node-tools/node_modules/playwright'); } })();
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+const root = path.resolve('dist'); const base = '/indigooak-site-mockup'; const port = 4333;
+const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.mp4': 'video/mp4', '.yml': 'text/yaml' };
+const srv = http.createServer((req, res) => { let p = decodeURIComponent(req.url.split('?')[0]); if (!p.startsWith(base)) { res.writeHead(404); return res.end(); } p = p.slice(base.length); let f = path.join(root, p); if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html'); if (!fs.existsSync(f)) { res.writeHead(404, { 'content-type': 'text/html' }); return fs.createReadStream(path.join(root, '404.html')).pipe(res); } res.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res); }).listen(port);
+const U = p => `http://localhost:${port}${base}${p}`;
+const results = []; const bad = [];
+const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1366, height: 900 } }); const pg = await ctx.newPage();
+pg.on('response', r => { if (r.status() >= 400) bad.push(r.url()); }); pg.on('pageerror', e => bad.push('JS error: ' + e.message));
+async function journey(name, steps, fn) { try { await fn(); results.push({ name, steps, status: 'pass' }); } catch (e) { results.push({ name, steps, status: 'fail', note: String(e.message || e).slice(0, 160) }); } }
+await journey('Buyer: search from the home page with filters in the URL', 'Home → choose Lowcountry and $1M+ → Search → Buy page reads the filters → save the search', async () => {
+  await pg.goto(U('/')); await pg.selectOption('#q-where', 'lowcountry'); await pg.selectOption('#q-price', '1000000'); await pg.click('.search button');
+  await pg.waitForURL(/\/buy\/\?region=lowcountry&min=1000000/); const t = await pg.textContent('#results-sub'); if (!/Lowcountry/.test(t) || !/1,000,000/.test(t)) throw new Error('filters not read: ' + t);
+  await pg.fill('#saved-search-name', 'Test'); await pg.fill('#saved-search-email', 'test@example.com'); await pg.click('form.lead button'); await pg.waitForSelector('form.lead.sent .done', { state: 'visible' });
+});
+await journey('Buyer: find a community without knowing the office', 'Communities → Grand Strand hub → Pawleys Island → ask about it', async () => {
+  await pg.goto(U('/communities/')); await pg.click('a[href$="/communities/grand-strand/"]:has-text("Grand Strand hub")'); await pg.waitForURL(/grand-strand\/$/);
+  await pg.click('a.ccard[href$="/pawleys-island/"]'); await pg.waitForURL(/pawleys-island\/$/); const h = await pg.textContent('h1'); if (h.trim() !== 'Pawleys Island') throw new Error('wrong page ' + h);
+  await pg.fill('input[name=name]', 'Test'); await pg.fill('input[name=email]', 'test@example.com'); await pg.click('form.lead button'); await pg.waitForSelector('form.lead.sent .done', { state: 'visible' });
+});
+await journey('Buyer: every community page has a permanent URL that resolves', 'Open each community link from the directory', async () => {
+  await pg.goto(U('/communities/')); const links = await pg.$$eval('ul.list a', as => as.map(a => a.getAttribute('href'))); if (links.length < 30) throw new Error('only ' + links.length + ' links');
+  for (const l of links) { const r = await pg.goto('http://localhost:' + port + l); if (r.status() !== 200) throw new Error(l + ' → ' + r.status()); }
+});
+await journey('Seller: request a home valuation', 'Sell → fill the valuation form → confirmation', async () => {
+  await pg.goto(U('/sell/')); await pg.fill('#home-valuation-name', 'Test'); await pg.fill('#home-valuation-email', 'test@example.com'); await pg.fill('#home-valuation-addr', '1 Test St'); await pg.click('form.lead button'); await pg.waitForSelector('form.lead.sent .done', { state: 'visible' });
+});
+await journey('Relocating buyer: concierge request', 'Relocation → choose an area → send', async () => {
+  await pg.goto(U('/relocation/')); await pg.fill('#relocation-name', 'Test'); await pg.fill('#relocation-email', 'test@example.com'); await pg.selectOption('#relocation-area', { index: 1 }); await pg.click('form.lead button'); await pg.waitForSelector('form.lead.sent .done', { state: 'visible' });
+});
+await journey('Visitor: office page and contact form', 'Offices → Charleston → details shown → contact form', async () => {
+  await pg.goto(U('/offices/')); await pg.click('a.office[href$="/offices/charleston/"]'); await pg.waitForURL(/charleston\/$/); const t = await pg.textContent('aside.info'); if (!/716 Meeting Street/.test(t)) throw new Error('address missing');
+  await pg.fill('#c-name', 'Test'); await pg.fill('#c-email', 'test@example.com'); await pg.click('#contact form button'); await pg.waitForSelector('#contact form.sent .done', { state: 'visible' });
+});
+await journey('Reader: journal subscribe', 'Journal → email → subscribe', async () => {
+  await pg.goto(U('/journal/')); await pg.fill('#journal-subscribe-email', 'test@example.com'); await pg.click('form.lead button'); await pg.waitForSelector('form.lead.sent .done', { state: 'visible' });
+});
+await journey('Visitor: home hero alternates Charleston and Columbia', 'Home → second slide shows Columbia caption', async () => {
+  await pg.goto(U('/')); await pg.click('#hero .dots button:nth-child(2)'); const t = await pg.textContent('#hero-cap'); if (!/Columbia/.test(t)) throw new Error('caption ' + t);
+});
+await journey('Visitor: wrong address gets the 404 page', 'Open a path that does not exist', async () => {
+  const r = await pg.goto(U('/communities/nowhere/')); if (r.status() !== 404) throw new Error('status ' + r.status()); const h = await pg.textContent('h1'); if (!/not found/i.test(h)) throw new Error(h);
+});
+const m = await ctx.browser().newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }); const mp = await m.newPage();
+await journey('Phone: search from the home page', 'Phone width → search card usable → Buy page', async () => {
+  await mp.goto(U('/')); await mp.selectOption('#q-where', 'midlands'); await mp.click('.search button'); await mp.waitForURL(/region=midlands/);
+  const w = await mp.evaluate(() => document.documentElement.scrollWidth); if (w > 390) throw new Error('horizontal overflow ' + w);
+});
+await journey('Phone: every nav item reachable', 'Phone width → nav scrolls → each link opens', async () => {
+  for (const p of ['/buy/', '/sell/', '/communities/', '/offices/', '/journal/']) { await mp.goto(U('/')); await mp.click(`nav a[href$="${p}"]`); await mp.waitForURL(new RegExp(p.replace(/\//g, '\\/') + '$')); }
+});
+await journey('Site: no broken images, scripts or styles', 'Every page type loaded; every request answered', async () => {
+  for (const p of ['/', '/buy/', '/sell/', '/communities/', '/communities/lowcountry/', '/communities/lowcountry/mount-pleasant/', '/offices/columbia/', '/journal/', '/verification/', '/relocation/', '/mockup/']) await pg.goto(U(p), { waitUntil: 'networkidle' });
+  const real = bad.filter(x => !/nowhere/.test(x)); if (real.length) throw new Error(real.slice(0, 3).join('; '));
+});
+await b.close(); srv.close();
+fs.writeFileSync('src/data/journeys.json', JSON.stringify({ checked: new Date().toISOString().slice(0, 10), results }, null, 2) + '\n');
+console.table(results.map(r => ({ journey: r.name, status: r.status, note: r.note || '' })));
